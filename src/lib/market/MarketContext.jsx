@@ -19,7 +19,7 @@ export function MarketProvider({ children, routeMarket }) {
       return normalizeMarketCode(routeMarket);
     }
     const cookieMarket = getMarketCookie();
-    if (cookieMarket) {
+    if (cookieMarket && cookieMarket !== "IN") {
       return cookieMarket;
     }
     return "GLOBAL";

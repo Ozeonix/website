@@ -40,6 +40,8 @@ export default function MarketSelector({ variant = "navbar" }) {
   };
 
   const isFooter = variant === "footer";
+  const selectableMarkets = isFooter ? MARKET_CODES : MARKET_CODES.filter((code) => code !== "IN");
+  const displayMarket = !isFooter && marketCode === "IN" ? MARKETS.GLOBAL : currentMarket;
 
   return (
     <div
@@ -54,7 +56,7 @@ export default function MarketSelector({ variant = "navbar" }) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-label={`Select Region and Currency. Currently selected: ${currentMarket.name} (${currentMarket.currency})`}
+        aria-label={`Select Region and Currency. Currently selected: ${displayMarket.name} (${displayMarket.currency})`}
         style={{
           display: "inline-flex",
           alignItems: "center",
@@ -75,8 +77,8 @@ export default function MarketSelector({ variant = "navbar" }) {
           className="oz-market-selector-label"
           style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
         >
-          <span>{currentMarket.name}</span>
-          <span style={{ opacity: 0.6, fontWeight: 500 }}>({currentMarket.currency})</span>
+          <span>{displayMarket.name}</span>
+          <span style={{ opacity: 0.6, fontWeight: 500 }}>({displayMarket.currency})</span>
         </span>
         <LuChevronDown
           size={14}
@@ -127,9 +129,9 @@ export default function MarketSelector({ variant = "navbar" }) {
             <span>Select Market & Currency</span>
           </li>
 
-          {MARKET_CODES.map((code) => {
+          {selectableMarkets.map((code) => {
             const market = MARKETS[code];
-            const isSelected = code === marketCode;
+            const isSelected = code === displayMarket.code;
 
             return (
               <li key={code} role="option" aria-selected={isSelected}>

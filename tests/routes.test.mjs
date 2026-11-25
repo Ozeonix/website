@@ -155,4 +155,22 @@ describe("Route Files & Structured Data Integrity", () => {
       "Root document must include ScrollRestoration component",
     );
   });
+
+  it("hides India (INR) market button from navbar MarketSelector", () => {
+    const selectorPath = path.join(rootDir, "src", "components", "MarketSelector.jsx");
+    const selectorContent = fs.readFileSync(selectorPath, "utf-8");
+
+    assert.ok(
+      selectorContent.includes('MARKET_CODES.filter((code) => code !== "IN")'),
+      "Navbar MarketSelector must filter out IN market option",
+    );
+
+    const countryServicePath = path.join(rootDir, "src", "services", "CountryDetectionService.ts");
+    const countryServiceContent = fs.readFileSync(countryServicePath, "utf-8");
+    assert.strictEqual(
+      countryServiceContent.includes('return "IN";\n  } catch'),
+      false,
+      "Client timezone fallback must not default to IN",
+    );
+  });
 });

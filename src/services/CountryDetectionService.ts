@@ -107,7 +107,6 @@ export function detectClientFallbackMarket(): MarketCode {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
     if (tz.includes("Kathmandu")) return "NP";
-    if (tz.includes("Kolkata") || tz.includes("Calcutta")) return "IN";
   } catch {
     // ignore
   }
