@@ -5660,8 +5660,8 @@ main#main-content {
 main#main-content:focus {
   outline: none;
 }
-main#main-content:has(#contact:last-child) + .oz-footer,
-main#main-content:has(#contact:last-child) + .oz-footer--upgraded {
+main#main-content + .oz-footer,
+main#main-content + .oz-footer--upgraded {
   margin-top: 0;
 }
 
