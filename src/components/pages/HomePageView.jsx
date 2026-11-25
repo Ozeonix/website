@@ -254,16 +254,13 @@ export default function HomePageView() {
         <div className="oz-container">
           <div className="oz-home-hero__grid">
             <div className="oz-home-hero__copy">
-              <Reveal>
-                <span className="oz-eyebrow">{currentMarket.heroTagline}</span>
-              </Reveal>
-              <Reveal index={1} as="h1" id="hero-heading" className="oz-home-hero__title">
+              <Reveal as="h1" id="hero-heading" className="oz-home-hero__title">
                 Ozeonix Infinity builds <span>business software that fits how you work.</span>
               </Reveal>
-              <Reveal index={2}>
+              <Reveal index={1}>
                 <p className="oz-hero__lead">{currentMarket.heroSubtitle}</p>
               </Reveal>
-              <Reveal index={3}>
+              <Reveal index={2}>
                 <div className="oz-hero__actions">
                   <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
                     Discuss your project <ArrowRight size={18} aria-hidden="true" />
@@ -273,7 +270,7 @@ export default function HomePageView() {
                   </Link>
                 </div>
               </Reveal>
-              <Reveal index={4}>
+              <Reveal index={3}>
                 <dl
                   className="oz-home-hero__proof"
                   aria-label="Ozeonix Infinity service highlights"
@@ -566,13 +563,6 @@ export default function HomePageView() {
                       <div className="oz-process-hero-badge">
                         <span className="oz-process-pulse-dot" aria-hidden="true" />
                         Structured Delivery
-                      </div>
-                      <div className="oz-process-hero-caption">
-                        <h3 className="oz-process-hero-title">Engineering Discipline</h3>
-                        <p className="oz-process-hero-desc">
-                          A proven six-step framework used across custom CRM, ERP, and enterprise
-                          web solutions.
-                        </p>
                       </div>
                     </div>
 

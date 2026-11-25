@@ -6806,13 +6806,6 @@ a.oz-btn,
   max-width: 42rem;
   min-width: 0;
 }
-.oz-home-hero .oz-eyebrow {
-  color: var(--brand-orange-500, #f97316);
-  background: rgba(249, 115, 22, 0.14);
-  border: 1px solid rgba(249, 115, 22, 0.38);
-  box-shadow: 0 0 16px rgba(249, 115, 22, 0.12);
-  margin-bottom: var(--oz-space-4);
-}
 .oz-home-hero__title {
   max-width: 14ch;
   margin-bottom: var(--oz-space-5);
@@ -7157,10 +7150,6 @@ a.oz-btn,
     text-align: center;
     margin-inline: auto;
     max-width: 40rem;
-  }
-  .oz-home-hero .oz-eyebrow {
-    margin-inline: auto;
-    margin-bottom: clamp(0.6rem, 1.6vh, 1.1rem);
   }
   .oz-home-hero__title {
     max-width: 24ch;
@@ -7565,10 +7554,6 @@ a.oz-btn,
   .oz-home-hero__copy {
     text-align: center;
     margin-inline: auto;
-  }
-  .oz-home-hero .oz-eyebrow {
-    margin-inline: auto;
-    margin-bottom: clamp(0.5rem, 1.2vh, 0.85rem);
   }
   .oz-home-hero__title {
     max-width: 100%;
