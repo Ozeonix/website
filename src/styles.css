@@ -5660,6 +5660,10 @@ main#main-content {
 main#main-content:focus {
   outline: none;
 }
+main#main-content:has(#contact:last-child) + .oz-footer,
+main#main-content:has(#contact:last-child) + .oz-footer--upgraded {
+  margin-top: 0;
+}
 
 /* Radix Dialog & Mobile Nav Overlay stacking above fixed nav */
 div[data-state][class*="fixed inset-0"],
