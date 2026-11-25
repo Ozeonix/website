@@ -6139,8 +6139,8 @@ summary:focus-visible {
 .oz-process-collage__float {
   position: absolute;
   z-index: 10;
-  width: 58%;
-  max-width: 270px;
+  width: 42%;
+  max-width: 190px;
 }
 
 .oz-process-collage__float--top {
@@ -6151,24 +6151,14 @@ summary:focus-visible {
 .oz-process-collage__float--bottom {
   bottom: 0;
   left: -0.75rem;
-  width: 42%;
-  max-width: 190px;
-}
-
-.oz-process-collage__float--bottom .oz-process-float-card {
-  aspect-ratio: 1 / 1;
-}
-
-.oz-process-collage__float--bottom .oz-process-float-img-wrap {
-  aspect-ratio: 1 / 1;
-  height: 100%;
 }
 
 .oz-process-float-card {
+  aspect-ratio: 1 / 1;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(229, 231, 235, 0.95);
-  border-radius: var(--oz-radius-md, 12px);
+  border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 16px 32px -8px rgba(6, 41, 75, 0.2);
   transition:
@@ -6184,7 +6174,9 @@ summary:focus-visible {
 .oz-process-float-img-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   overflow: hidden;
   background: var(--surface-dark, #111827);
 }
@@ -6192,6 +6184,7 @@ summary:focus-visible {
 .oz-process-float-img {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
   display: block;
   transition: transform 0.4s ease;
@@ -6363,13 +6356,11 @@ summary:focus-visible {
     aspect-ratio: 16 / 11;
   }
   .oz-process-collage__float {
-    width: 55%;
-    max-width: 210px;
+    width: 36%;
+    max-width: 136px;
   }
   .oz-process-collage__float--bottom {
     left: 0;
-    width: 36%;
-    max-width: 136px;
   }
   .oz-process-stats {
     grid-template-columns: repeat(2, 1fr);
