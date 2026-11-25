@@ -4,10 +4,10 @@
  * Applied as CSS custom properties on :root at app startup.
  */
 export const revealConfig = {
-  stepDelay: 0.07,
-  duration: 0.56,
+  stepDelay: 0.08,
+  duration: 0.6,
   easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-  slideDistance: 36,
+  slideDistance: 24,
   defaultPreset: "auto",
   debug: false,
 };

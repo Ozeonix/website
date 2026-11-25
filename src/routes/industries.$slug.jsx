@@ -396,15 +396,15 @@ function IndustryDetail() {
               </article>
             </Reveal>
 
-            <Reveal index={1}>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "clamp(1rem, 2vw, 1.5rem)",
-                  height: "100%",
-                }}
-              >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "clamp(1rem, 2vw, 1.5rem)",
+                height: "100%",
+              }}
+            >
+              <Reveal index={1}>
                 <article className="oz-card">
                   <h2 style={{ marginTop: 0 }}>Outcomes you can expect</h2>
                   <div style={{ display: "grid", gap: 12, marginBottom: "var(--oz-space-5)" }}>
@@ -439,6 +439,8 @@ function IndustryDetail() {
                     call so we can size the work honestly before quoting.
                   </p>
                 </article>
+              </Reveal>
+              <Reveal index={2} style={{ flex: 1, display: "flex" }}>
                 <div
                   style={{
                     borderRadius: 16,
@@ -447,6 +449,7 @@ function IndustryDetail() {
                     boxShadow: "0 16px 40px -12px rgba(15,23,42,0.18)",
                     flex: 1,
                     minHeight: 160,
+                    width: "100%",
                   }}
                 >
                   <img
@@ -456,8 +459,8 @@ function IndustryDetail() {
                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                   />
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>

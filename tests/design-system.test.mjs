@@ -141,4 +141,44 @@ describe("Brand Design System & CSS Invariants", () => {
       "CSS must style .oz-process-icon-circle",
     );
   });
+
+  it("configures scroll-triggered lazy reveal with stagger across all pages", () => {
+    const revealPath = path.join(rootDir, "src", "components", "Reveal.jsx");
+    const revealContent = fs.readFileSync(revealPath, "utf-8");
+
+    assert.ok(
+      revealContent.includes("IntersectionObserver"),
+      "Reveal.jsx must use IntersectionObserver",
+    );
+    assert.ok(
+      revealContent.includes("requestAnimationFrame"),
+      "Reveal.jsx must wait for initial paint frame before observing",
+    );
+    assert.ok(
+      revealContent.includes("--oz-reveal-delay"),
+      "Reveal.jsx must apply staggered --oz-reveal-delay",
+    );
+
+    const cssPath = path.join(rootDir, "src", "styles.css");
+    const cssContent = fs.readFileSync(cssPath, "utf-8");
+    assert.ok(
+      cssContent.includes("var(--oz-reveal-duration"),
+      "CSS .oz-reveal must honor --oz-reveal-duration",
+    );
+    assert.ok(
+      cssContent.includes("var(--oz-reveal-easing"),
+      "CSS .oz-reveal must honor --oz-reveal-easing",
+    );
+    assert.ok(
+      cssContent.includes(".oz-lite .oz-reveal"),
+      "CSS must support .oz-lite fallback for slow connections",
+    );
+
+    const contactPath = path.join(rootDir, "src", "components", "pages", "ContactPageView.jsx");
+    const contactContent = fs.readFileSync(contactPath, "utf-8");
+    assert.ok(
+      contactContent.includes('<Reveal index={1} className="oz-contact-form-wrap">'),
+      "ContactPageView.jsx must wrap form card in Reveal",
+    );
+  });
 });

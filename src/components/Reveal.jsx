@@ -36,10 +36,22 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.classList.contains("oz-lite")
+    ) {
       setVisible(true);
       return;
     }
+
+    // Elements already scrolled above the viewport reveal right away.
+    const rect = el.getBoundingClientRect();
+    if (rect.bottom < 0) {
+      setVisible(true);
+      return;
+    }
+
     setMounted(true);
     if (debugOn) {
       // eslint-disable-next-line no-console
@@ -51,19 +63,35 @@ export default function Reveal({
         duration: `${duration}s`,
       });
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setVisible(true);
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+
+    let io = null;
+    let raf1 = 0;
+    let raf2 = 0;
+
+    // Wait for the browser to paint the initial .js-reveal hidden frame before observing
+    // so elements already near/in the viewport still transition smoothly.
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) {
+                setVisible(true);
+                io?.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.02, rootMargin: "0px 0px -24px 0px" },
+        );
+        io.observe(el);
+      });
+    });
+
+    return () => {
+      if (raf1) cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+      if (io) io.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -82,7 +110,7 @@ export default function Reveal({
     <Tag
       ref={ref}
       className={cls}
-      style={{ "--oz-reveal-delay": `calc(${index} * var(--oz-reveal-step, 0.12s))`, ...style }}
+      style={{ "--oz-reveal-delay": `calc(${index} * var(--oz-reveal-step, 0.08s))`, ...style }}
       {...rest}
     >
       {children}

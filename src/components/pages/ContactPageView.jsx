@@ -151,9 +151,9 @@ export default function ContactPageView() {
               </div>
             </Reveal>
 
-            <div className="oz-contact-form-wrap">
+            <Reveal index={1} className="oz-contact-form-wrap">
               <ProjectBriefForm formLocation="contact_page" heading={false} />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

@@ -603,22 +603,30 @@ export default function HomePageView() {
 
                   {/* 4 Stat Tiles */}
                   <div className="oz-process-stats">
-                    <div className="oz-process-stat-tile">
-                      <div className="oz-process-stat-val">6</div>
-                      <div className="oz-process-stat-lbl">Structured Phases</div>
-                    </div>
-                    <div className="oz-process-stat-tile">
-                      <div className="oz-process-stat-val">2×</div>
-                      <div className="oz-process-stat-lbl">Weekly Sprint Demos</div>
-                    </div>
-                    <div className="oz-process-stat-tile">
-                      <div className="oz-process-stat-val">100%</div>
-                      <div className="oz-process-stat-lbl">Code &amp; IP Ownership</div>
-                    </div>
-                    <div className="oz-process-stat-tile">
-                      <div className="oz-process-stat-val">Zero</div>
-                      <div className="oz-process-stat-lbl">Surprise Scope Creep</div>
-                    </div>
+                    <Reveal index={0} direction="up">
+                      <div className="oz-process-stat-tile">
+                        <div className="oz-process-stat-val">6</div>
+                        <div className="oz-process-stat-lbl">Structured Phases</div>
+                      </div>
+                    </Reveal>
+                    <Reveal index={1} direction="up">
+                      <div className="oz-process-stat-tile">
+                        <div className="oz-process-stat-val">2×</div>
+                        <div className="oz-process-stat-lbl">Weekly Sprint Demos</div>
+                      </div>
+                    </Reveal>
+                    <Reveal index={2} direction="up">
+                      <div className="oz-process-stat-tile">
+                        <div className="oz-process-stat-val">100%</div>
+                        <div className="oz-process-stat-lbl">Code &amp; IP Ownership</div>
+                      </div>
+                    </Reveal>
+                    <Reveal index={3} direction="up">
+                      <div className="oz-process-stat-tile">
+                        <div className="oz-process-stat-val">Zero</div>
+                        <div className="oz-process-stat-lbl">Surprise Scope Creep</div>
+                      </div>
+                    </Reveal>
                   </div>
                 </div>
               </Reveal>
