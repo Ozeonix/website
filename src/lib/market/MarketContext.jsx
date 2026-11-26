@@ -16,7 +16,8 @@ const MarketContext = createContext(null);
 export function MarketProvider({ children, routeMarket }) {
   const [activeMarketCode, setActiveMarketCode] = useState(() => {
     if (routeMarket && isValidMarketCode(routeMarket)) {
-      return normalizeMarketCode(routeMarket);
+      const normalized = normalizeMarketCode(routeMarket);
+      return normalized === "IN" ? "GLOBAL" : normalized;
     }
     const cookieMarket = getMarketCookie();
     if (cookieMarket && cookieMarket !== "IN") {
@@ -29,8 +30,9 @@ export function MarketProvider({ children, routeMarket }) {
   useEffect(() => {
     if (routeMarket && isValidMarketCode(routeMarket)) {
       const normalized = normalizeMarketCode(routeMarket);
-      setActiveMarketCode(normalized);
-      setMarketCookie(normalized);
+      const effective = normalized === "IN" ? "GLOBAL" : normalized;
+      setActiveMarketCode(effective);
+      setMarketCookie(effective);
     }
   }, [routeMarket]);
 

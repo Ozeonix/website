@@ -156,13 +156,15 @@ describe("Route Files & Structured Data Integrity", () => {
     );
   });
 
-  it("hides India (INR) market button from navbar MarketSelector", () => {
+  it("hides India (INR) market button from MarketSelector and MarketContext", () => {
     const selectorPath = path.join(rootDir, "src", "components", "MarketSelector.jsx");
     const selectorContent = fs.readFileSync(selectorPath, "utf-8");
 
     assert.ok(
-      selectorContent.includes('MARKET_CODES.filter((code) => code !== "IN")'),
-      "Navbar MarketSelector must filter out IN market option",
+      selectorContent.includes(
+        'const selectableMarkets = MARKET_CODES.filter((code) => code !== "IN")',
+      ),
+      "MarketSelector must filter out IN market option in all variants",
     );
 
     const countryServicePath = path.join(rootDir, "src", "services", "CountryDetectionService.ts");
@@ -171,6 +173,13 @@ describe("Route Files & Structured Data Integrity", () => {
       countryServiceContent.includes('return "IN";\n  } catch'),
       false,
       "Client timezone fallback must not default to IN",
+    );
+
+    const contextPath = path.join(rootDir, "src", "lib", "market", "MarketContext.jsx");
+    const contextContent = fs.readFileSync(contextPath, "utf-8");
+    assert.ok(
+      contextContent.includes('normalized === "IN" ? "GLOBAL" : normalized'),
+      "MarketContext must map IN route/cookie fallback to GLOBAL",
     );
   });
 });

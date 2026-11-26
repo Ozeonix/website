@@ -40,8 +40,8 @@ export default function MarketSelector({ variant = "navbar" }) {
   };
 
   const isFooter = variant === "footer";
-  const selectableMarkets = isFooter ? MARKET_CODES : MARKET_CODES.filter((code) => code !== "IN");
-  const displayMarket = !isFooter && marketCode === "IN" ? MARKETS.GLOBAL : currentMarket;
+  const selectableMarkets = MARKET_CODES.filter((code) => code !== "IN");
+  const displayMarket = marketCode === "IN" ? MARKETS.GLOBAL : currentMarket;
 
   return (
     <div
