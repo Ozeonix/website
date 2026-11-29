@@ -395,7 +395,6 @@ SLIDE_TEMPLATE = '''<!DOCTYPE html>
             justify-content: space-between;
             align-items: center;
             padding-top: var(--primitive-spacing-6);
-            border-top: 1px solid var(--color-border);
             color: var(--color-foreground-muted);
             font-size: var(--primitive-fontSize-sm);
         }}

@@ -287,7 +287,6 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
         .footer {{
             text-align: center;
             padding: 4rem 2rem;
-            border-top: 1px solid #222;
             color: #666;
         }}
         .footer p {{
