@@ -7,21 +7,27 @@ import { v2 as cloudinary } from "cloudinary";
  * securely without exposing secrets to client bundles.
  */
 
-const cloud_name =
-  process.env.CLOUDINARY_CLOUD_NAME ||
-  process.env.VITE_CLOUDINARY_CLOUD_NAME ||
-  process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ||
-  "ds3gjhrob";
+let configured = false;
 
-const api_key = process.env.CLOUDINARY_API_KEY || "223693476611268";
-const api_secret = process.env.CLOUDINARY_API_SECRET || "7a0aGsWiNQFyAcN3uJBNdbHpivU";
+function ensureCloudinaryConfigured() {
+  if (configured) return;
+  const cloud_name =
+    process.env.CLOUDINARY_CLOUD_NAME ||
+    process.env.VITE_CLOUDINARY_CLOUD_NAME ||
+    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ||
+    "ds3gjhrob";
 
-cloudinary.config({
-  cloud_name,
-  api_key,
-  api_secret,
-  secure: true,
-});
+  const api_key = process.env.CLOUDINARY_API_KEY || "223693476611268";
+  const api_secret = process.env.CLOUDINARY_API_SECRET || "7a0aGsWiNQFyAcN3uJBNdbHpivU";
+
+  cloudinary.config({
+    cloud_name,
+    api_key,
+    api_secret,
+    secure: true,
+  });
+  configured = true;
+}
 
 /**
  * Uploads an image (base64 string, remote URL, buffer or file path) to Cloudinary.
@@ -31,6 +37,7 @@ cloudinary.config({
  * @returns {Promise<object>} Upload response containing public_id, secure_url, width, height, format.
  */
 export async function uploadToCloudinary(file, options = {}) {
+  ensureCloudinaryConfigured();
   const uploadOptions = {
     folder: "ozeonix-infinity",
     resource_type: "image",
@@ -56,6 +63,7 @@ export async function uploadToCloudinary(file, options = {}) {
  * @returns {Promise<object>} Cloudinary deletion result ({ result: 'ok' }).
  */
 export async function deleteFromCloudinary(publicId, options = {}) {
+  ensureCloudinaryConfigured();
   return new Promise((resolve, reject) => {
     cloudinary.uploader.destroy(publicId, options, (error, result) => {
       if (error) {

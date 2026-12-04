@@ -26,6 +26,9 @@ dist-ssr/
 .wrangler/
 .dev.vars
 
+# Unpacked third-party nested skill repos
+.agents/skills/reverse-skill/
+
 # Logs
 logs/
 *.log

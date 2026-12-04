@@ -10,6 +10,10 @@ export default tseslint.config(
     ignores: [
       "dist/**",
       ".output/**",
+      ".vercel/**",
+      ".wrangler/**",
+      ".nitro/**",
+      ".tanstack/**",
       ".vinxi/**",
       ".agents/**",
       "reports/**",

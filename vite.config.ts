@@ -15,7 +15,16 @@ export default async function config(configEnv: { mode: string; command: "build"
       tanstackStart({
         server: { entry: "server" },
       }),
-      nitro(),
+      nitro({
+        compatibilityDate: "2024-09-19",
+        cloudflare: {
+          deployConfig: true,
+          nodeCompat: true,
+          wrangler: {
+            name: "ozeonix",
+          },
+        },
+      }),
       viteReact(),
     ],
     resolve: {
