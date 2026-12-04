@@ -13,7 +13,6 @@ import {
   HeartPulse,
 } from "lucide-react";
 import logoAsset from "../assets/ozeonix-infinity-nav-logo.png.asset.json";
-import MarketSelector from "./MarketSelector.jsx";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 import { useAuth } from "../hooks/useAuth.jsx";
 
@@ -293,10 +292,6 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="oz-nav__right">
-          <MarketSelector variant="navbar" />
-        </div>
-
         <button
           ref={mobileToggleRef}
           className="oz-nav__toggle"
@@ -410,12 +405,6 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <div
-              className="oz-nav__mobile-market"
-              style={{ marginTop: "16px", marginBottom: "8px" }}
-            >
-              <MarketSelector variant="navbar" />
-            </div>
             <Link
               to="/contact"
               onClick={() => setOpen(false)}

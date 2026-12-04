@@ -80,7 +80,11 @@ describe("Route Files & Structured Data Integrity", () => {
       false,
       "Navbar must not render manual LanguageSwitcher",
     );
-    assert.ok(navbarContent.includes("<MarketSelector"), "Navbar must render MarketSelector");
+    assert.strictEqual(
+      navbarContent.includes("<MarketSelector"),
+      false,
+      "Navbar must not render geo-location MarketSelector",
+    );
   });
 
   it("NotFoundComponent does not duplicate Navbar or Footer", () => {
