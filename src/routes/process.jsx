@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { useMarket } from "../lib/market/MarketContext";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   MessageSquare,
@@ -110,6 +111,9 @@ const PRINCIPLES = [
 ];
 
 function Process() {
+  const { getLocalizedPath } = useMarket();
+  const contactPath = getLocalizedPath("/contact");
+  const servicesPath = getLocalizedPath("/services");
   return (
     <>
       {/* Hero */}
@@ -131,10 +135,10 @@ function Process() {
                   and what we need from you to keep moving.
                 </p>
                 <div style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  <Link to="/contact" className="oz-btn oz-btn--primary">
+                  <Link to={contactPath} className="oz-btn oz-btn--primary">
                     Start a project <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                  <Link to="/services" className="oz-btn oz-btn--outline">
+                  <Link to={servicesPath} className="oz-btn oz-btn--outline">
                     Our Services
                   </Link>
                 </div>
@@ -290,7 +294,7 @@ function Process() {
                 flexWrap: "wrap",
               }}
             >
-              <Link to="/contact" className="oz-btn oz-btn--primary">
+              <Link to={contactPath} className="oz-btn oz-btn--primary">
                 Book a discovery call <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--on-dark">

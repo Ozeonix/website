@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { useMarket } from "../lib/market/MarketContext";
 import { INDUSTRY_ITEMS } from "../components/Navbar.jsx";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import { CheckCircle2, ArrowRight } from "lucide-react";
@@ -220,7 +221,11 @@ export const Route = createFileRoute("/industries/$slug")({
     const item = INDUSTRY_ITEMS.find((i) => i.slug === params.slug);
     const detail = DETAILS[params.slug];
     if (!item || !detail) throw notFound();
-    return { item, detail };
+    // Strip non-serializable React Icon component before SSR payload serialization.
+    return {
+      item: { slug: item.slug, label: item.label, d: item.d },
+      detail,
+    };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
@@ -248,8 +253,9 @@ export const Route = createFileRoute("/industries/$slug")({
       title: `${item.label} Software Solutions | Ozeonix Infinity`,
       description: `${detail.tagline} - ${detail.lead.slice(0, 140)}`,
       ogTitle: `${item.label} Software Solutions | Ozeonix Infinity`,
-      ogDescription: detail.tagline,
+      ogDescription: `${detail.tagline} — ${detail.lead.slice(0, 140)}`,
       ogImage: detail.heroImg,
+      ogImageAlt: detail.heroImgAlt,
       jsonLd: [serviceJsonLd, breadcrumb],
     });
   },
@@ -281,8 +287,9 @@ function IndustryNotFound() {
 }
 
 function IndustryDetail() {
+  const { getLocalizedPath } = useMarket();
   const { item, detail } = Route.useLoaderData();
-  const Icon = item.Icon;
+  const Icon = INDUSTRY_ITEMS.find((i) => i.slug === item.slug)?.Icon;
 
   return (
     <>
@@ -291,7 +298,7 @@ function IndustryDetail() {
         <div className="oz-container">
           <Breadcrumbs
             items={[
-              { label: "Home", to: "/" },
+              { label: "Home", to: getLocalizedPath("/") },
               { label: "Industries", to: "/industries" },
               { label: item.label },
             ]}
@@ -307,7 +314,7 @@ function IndustryDetail() {
               <div>
                 <p className="oz-open__lead">{detail.lead}</p>
                 <div style={{ marginTop: 20, display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  <Link to="/contact" className="oz-btn oz-btn--primary">
+                  <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
                     Start a project <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                   <Link to="/industries" className="oz-btn oz-btn--outline">
@@ -337,6 +344,8 @@ function IndustryDetail() {
                 src={detail.heroImg}
                 alt={detail.heroImgAlt}
                 loading="lazy"
+                width={1200}
+                height={457}
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
               />
             </div>
@@ -557,7 +566,7 @@ function IndustryDetail() {
                 flexWrap: "wrap",
               }}
             >
-              <Link to="/contact" className="oz-btn oz-btn--primary">
+              <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
                 Start a project <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--on-dark">

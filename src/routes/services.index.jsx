@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import ServicesPageView from "../components/pages/ServicesPageView.jsx";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 
@@ -18,14 +18,17 @@ const SERVICE_JSONLD = {
 };
 
 const BREADCRUMB_JSONLD = buildBreadcrumbJsonLd([
-  { name: "Home", path: "/" },
-  { name: "Services", path: "/services" },
+  { name: "Home", path: "/en" },
+  { name: "Services", path: "/en/services" },
 ]);
 
 export const Route = createFileRoute("/services/")({
+  beforeLoad: () => {
+    throw redirect({ to: "/$market/services", params: { market: "en" }, statusCode: 301 });
+  },
   head: () =>
     buildSeoHead({
-      path: "/services",
+      path: "/en/services",
       title: "Custom Software Development Services | Ozeonix Infinity",
       description:
         "Explore custom CRM, ERP, LMS, website, mobile app and cloud development services from Ozeonix Infinity.",

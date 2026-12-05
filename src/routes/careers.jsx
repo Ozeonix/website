@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import Reveal from "../components/Reveal.jsx";
+import { useMarket } from "../lib/market/MarketContext";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   Briefcase,
@@ -249,6 +250,7 @@ const HIRING_STEPS = [
 ];
 
 function Careers() {
+  const { getLocalizedPath } = useMarket();
   const [filter, setFilter] = useState("all");
 
   const filteredRoles = filter === "all" ? ROLES : ROLES.filter((r) => r.category === filter);
@@ -319,7 +321,7 @@ function Careers() {
                   <a href="#open-roles" className="oz-btn oz-btn--primary">
                     View open roles <ArrowRight size={16} aria-hidden="true" />
                   </a>
-                  <Link to="/about" className="oz-btn oz-btn--outline">
+                  <Link to={getLocalizedPath("/about")} className="oz-btn oz-btn--outline">
                     Our story & values
                   </Link>
                 </div>

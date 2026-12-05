@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { useMarket } from "../lib/market/MarketContext";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   GraduationCap,
@@ -133,6 +134,8 @@ const STATUS_LABELS = {
 };
 
 function Products() {
+  const { getLocalizedPath } = useMarket();
+  const contactPath = getLocalizedPath("/contact");
   return (
     <>
       {/* Hero */}
@@ -287,7 +290,7 @@ function Products() {
                       {suite.status === "live" && (
                         <div style={{ marginTop: 20 }}>
                           <Link
-                            to="/contact"
+                            to={contactPath}
                             className="oz-btn oz-btn--primary"
                             style={{ width: "100%" }}
                           >
@@ -298,7 +301,7 @@ function Products() {
                       {suite.status === "planned" && (
                         <div style={{ marginTop: 20 }}>
                           <Link
-                            to="/contact"
+                            to={contactPath}
                             className="oz-btn oz-btn--outline"
                             style={{ width: "100%" }}
                           >
@@ -398,7 +401,7 @@ function Products() {
                 flexWrap: "wrap",
               }}
             >
-              <Link to="/contact" className="oz-btn oz-btn--primary">
+              <Link to={contactPath} className="oz-btn oz-btn--primary">
                 Request a demo <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--on-dark">

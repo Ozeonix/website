@@ -12,9 +12,33 @@ const NAMES: Record<"ne" | "hi" | "zh", string> = {
   zh: "Simplified Chinese",
 };
 
+function hashTexts(target: string, texts: string[]): string {
+  const input = `${target}:${texts.join("\u0001")}`;
+  let hash = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `i18n:${target}:${(hash >>> 0).toString(36)}:${texts.length}`;
+}
+
 export const translateBatch = createServerFn({ method: "POST" })
   .validator((d: unknown) => Input.parse(d))
   .handler(async ({ data }) => {
+    const { cacheGet, cacheSet } = await import("../cache.server");
+    const cacheKey = hashTexts(data.target, data.texts);
+    const cached = await cacheGet(cacheKey);
+    if (cached) {
+      try {
+        const parsedCache = JSON.parse(cached) as string[];
+        if (Array.isArray(parsedCache) && parsedCache.length === data.texts.length) {
+          return { translations: parsedCache };
+        }
+      } catch {
+        // Ignore corrupt cache payload and recompute
+      }
+    }
+
     const key = process.env.OPENAI_API_KEY || process.env.AI_API_KEY || process.env.GEMINI_API_KEY;
     if (!key) {
       // Graceful fallback when AI translation API key is not configured in cloud/local environment
@@ -76,5 +100,6 @@ export const translateBatch = createServerFn({ method: "POST" })
     const translations = data.texts.map((src, i) =>
       typeof arr[i] === "string" && (arr[i] as string).trim().length > 0 ? (arr[i] as string) : src,
     );
+    await cacheSet(cacheKey, JSON.stringify(translations), 86400);
     return { translations };
   });

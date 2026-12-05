@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import HomePageView, { FAQS } from "../components/pages/HomePageView.jsx";
 import { buildSeoHead } from "../lib/seo";
 
@@ -23,9 +23,12 @@ const WEBSITE_JSONLD = {
 };
 
 export const Route = createFileRoute("/")({
+  beforeLoad: () => {
+    throw redirect({ to: "/$market", params: { market: "en" }, statusCode: 301 });
+  },
   head: () =>
     buildSeoHead({
-      path: "/",
+      path: "/en",
       title: "Custom CRM, ERP, LMS, Web & Mobile Development | Ozeonix Infinity",
       description:
         "Ozeonix Infinity builds custom CRM, ERP, LMS, websites and mobile apps for ambitious businesses and institutions. Shape Thought. Power Tomorrow.",

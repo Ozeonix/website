@@ -1,20 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 import ServicesPageView from "../components/pages/ServicesPageView.jsx";
-import { buildMarketHead } from "../lib/seo";
-import { normalizeMarketCode, isValidMarketCode } from "../config/markets";
+import { buildBreadcrumbJsonLd, buildLocaleHead } from "../lib/seo";
+import { getLocaleConfig, normalizeLocaleSlug } from "../config/locales";
 
 export const Route = createFileRoute("/$market/services")({
   head: ({ params }) => {
-    const market = params?.market;
-    const marketCode = isValidMarketCode(market) ? normalizeMarketCode(market) : "GLOBAL";
-    return buildMarketHead({
-      path: `/${params?.market || "global"}/services`,
-      marketCode,
-      title: `Custom Software Development Services | Ozeonix Infinity - ${marketCode === "NP" ? "Nepal" : marketCode === "IN" ? "India" : "International"}`,
-      description:
-        "Custom websites, Flutter mobile apps, cloud CRM platforms, institutional ERP systems, and modern SaaS architecture tailored to your market.",
+    const localeSlug = normalizeLocaleSlug(params?.market);
+    const locale = getLocaleConfig(localeSlug);
+    const serviceJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name:
+        localeSlug === "en-np"
+          ? "Custom Software, CRM, ERP & eSewa Web Development in Nepal"
+          : "Custom Software, CRM & ERP Development Services",
+      provider: {
+        "@type": "Organization",
+        name: "Ozeonix Infinity",
+        url: "https://ozeonix.com",
+      },
+      areaServed: localeSlug === "en-np" ? "Nepal" : "Worldwide",
+      serviceType: "Software Development",
+      description: locale.seo.servicesDescription,
+    };
+    const breadcrumb = buildBreadcrumbJsonLd([
+      { name: "Home", path: `/${localeSlug}` },
+      { name: "Services", path: `/${localeSlug}/services` },
+    ]);
+    return buildLocaleHead({
+      path: `/${localeSlug}/services`,
+      localeSlug,
+      jsonLd: [serviceJsonLd, breadcrumb],
     });
   },
   component: ServicesPageView,
 });
-

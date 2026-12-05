@@ -14,8 +14,19 @@ import { isCrawler, detectMarketFromHeaders } from "../src/services/CountryDetec
 import {
   buildHreflangLinks,
   buildCanonicalLink,
+  buildLocaleHead,
   normalizePathWithoutMarket,
 } from "../src/lib/seo.ts";
+import {
+  PUBLISHED_LOCALES,
+  PUBLISHED_LOCALE_SLUGS,
+  PLANNED_EXPANSION_LOCALES,
+  isPublishedLocaleSlug,
+  getLegacyRedirectLocale,
+} from "../src/config/locales.ts";
+import { COUNTRIES } from "../src/lib/constants.js";
+import { projectBriefSchema } from "../src/lib/projectBrief.js";
+import { resolvePermanentRedirect, isStagingOrPreviewHost } from "../src/lib/redirects.ts";
 
 describe("International Multi-Market Configuration & Integrity", () => {
   it("defines all three core markets: NP, IN, and GLOBAL", () => {
@@ -153,37 +164,114 @@ describe("Country & Crawler Detection Service", () => {
 });
 
 describe("International SEO & Hreflang Tags", () => {
-  it("normalizes paths by stripping market prefixes", () => {
+  it("normalizes paths by stripping locale and legacy market prefixes", () => {
     assert.equal(normalizePathWithoutMarket("/"), "/");
+    assert.equal(normalizePathWithoutMarket("/en"), "/");
+    assert.equal(normalizePathWithoutMarket("/en-np"), "/");
     assert.equal(normalizePathWithoutMarket("/np"), "/");
+    assert.equal(normalizePathWithoutMarket("/en-np/about"), "/about");
     assert.equal(normalizePathWithoutMarket("/in/pricing"), "/pricing");
     assert.equal(normalizePathWithoutMarket("/global/about"), "/about");
   });
 
-  it("generates reciprocal hreflang links for Nepal, India, Global and x-default", () => {
+  it("generates reciprocal hreflang links for en, en-NP and x-default", () => {
     const hreflangs = buildHreflangLinks("/services");
-    assert.equal(hreflangs.length, 4);
+    assert.equal(hreflangs.length, 3);
 
-    const np = hreflangs.find((h) => h.hrefLang === "en-NP");
-    const ind = hreflangs.find((h) => h.hrefLang === "en-IN");
-    const global = hreflangs.find((h) => h.hrefLang === "en");
+    const en = hreflangs.find((h) => h.hrefLang === "en");
+    const enNp = hreflangs.find((h) => h.hrefLang === "en-NP");
     const xDefault = hreflangs.find((h) => h.hrefLang === "x-default");
 
-    assert.equal(np?.href, "https://ozeonix.com/np/services");
-    assert.equal(ind?.href, "https://ozeonix.com/in/services");
-    assert.equal(global?.href, "https://ozeonix.com/global/services");
-    assert.equal(xDefault?.href, "https://ozeonix.com/services");
+    assert.equal(en?.href, "https://ozeonix.com/en/services");
+    assert.equal(enNp?.href, "https://ozeonix.com/en-np/services");
+    assert.equal(xDefault?.href, "https://ozeonix.com/en/services");
   });
 
-  it("does not emit broken /np/* or /in/* hreflang alternates for non-regional routes", () => {
+  it("maintains strict locale registry without publishing doorway pages", () => {
+    assert.deepEqual(PUBLISHED_LOCALE_SLUGS, ["en", "en-np"]);
+    assert.equal(isPublishedLocaleSlug("en"), true);
+    assert.equal(isPublishedLocaleSlug("en-np"), true);
+    assert.equal(isPublishedLocaleSlug("en-us"), false);
+    assert.equal(isPublishedLocaleSlug("de-de"), false);
+    assert.ok(
+      PLANNED_EXPANSION_LOCALES.every((loc) => loc.published === false),
+      "Expansion locales must remain unpublished until localized copy exists",
+    );
+    assert.notEqual(
+      PUBLISHED_LOCALES.en.seo.homeTitle,
+      PUBLISHED_LOCALES["en-np"].seo.homeTitle,
+      "Published locales must have differentiated SEO titles",
+    );
+  });
+
+  it("builds valid localized head metadata for every published locale", () => {
+    for (const slug of PUBLISHED_LOCALE_SLUGS) {
+      for (const suffix of ["", "/about", "/services", "/contact"]) {
+        const routePath = `/${slug}${suffix}`;
+        const head = buildLocaleHead({ path: routePath, localeSlug: slug });
+        const canonical = head.links.find((l) => l.rel === "canonical");
+        const alternates = head.links.filter((l) => l.rel === "alternate");
+
+        assert.equal(canonical?.href, `https://ozeonix.com${routePath}`);
+        assert.ok(alternates.some((a) => a.hrefLang === "x-default"));
+        assert.ok(alternates.some((a) => a.hrefLang === "en"));
+        assert.ok(alternates.some((a) => a.hrefLang === "en-NP"));
+      }
+    }
+  });
+
+  it("resolves 301 permanent redirects for legacy and root duplicates", () => {
+    assert.equal(resolvePermanentRedirect("/"), "/en");
+    assert.equal(resolvePermanentRedirect("/about"), "/en/about");
+    assert.equal(resolvePermanentRedirect("/services"), "/en/services");
+    assert.equal(resolvePermanentRedirect("/contact"), "/en/contact");
+    assert.equal(resolvePermanentRedirect("/np"), "/en-np");
+    assert.equal(resolvePermanentRedirect("/np/services"), "/en-np/services");
+    assert.equal(resolvePermanentRedirect("/in/about"), "/en/about");
+    assert.equal(resolvePermanentRedirect("/global", "?ref=ABC"), "/en?ref=ABC");
+    assert.equal(resolvePermanentRedirect("/en/"), "/en");
+    assert.equal(resolvePermanentRedirect("/en-np/"), "/en-np");
+    assert.equal(resolvePermanentRedirect("/en"), null);
+    assert.equal(resolvePermanentRedirect("/en-np/services"), null);
+    assert.equal(resolvePermanentRedirect("/api/public/contact"), null);
+    assert.equal(getLegacyRedirectLocale("np"), "en-np");
+    assert.equal(getLegacyRedirectLocale("in"), "en");
+    assert.equal(isStagingOrPreviewHost("https://ozeonix.workers.dev/en"), true);
+    assert.equal(isStagingOrPreviewHost("https://ozeonix.com/en"), false);
+  });
+
+  it("uses full ISO country-list library and validates international briefs", () => {
+    assert.ok(COUNTRIES.length >= 240, "COUNTRIES must include full ISO country list");
+    assert.ok(COUNTRIES.includes("Nepal"));
+    assert.ok(COUNTRIES.includes("United States"));
+    assert.ok(COUNTRIES.includes("United Kingdom"));
+    assert.ok(COUNTRIES.includes("Germany"));
+    assert.ok(COUNTRIES.includes("Japan"));
+
+    const parsed = projectBriefSchema.safeParse({
+      name: "Alice Johnson",
+      email: "alice@example.com",
+      phone: "+44 20 7946 0958",
+      company: "Acme UK Ltd",
+      country: "United Kingdom",
+      city: "London",
+      requirements: "CRM Software",
+      start_time: "Immediately",
+      budget: "$2,500",
+      message: "Looking to build a custom CRM workflow for our team.",
+    });
+    assert.equal(parsed.success, true, "Global client with London/UK must pass validation");
+  });
+
+  it("does not emit broken /en-np/* alternates for non-regional routes", () => {
     const erpHreflangs = buildHreflangLinks("/services/erp-development");
     assert.equal(erpHreflangs.length, 2);
     assert.ok(erpHreflangs.every((h) => h.href === "https://ozeonix.com/services/erp-development"));
   });
 
   it("generates valid canonical links", () => {
-    assert.equal(buildCanonicalLink("/np/services").href, "https://ozeonix.com/np/services");
-    assert.equal(buildCanonicalLink("/services").href, "https://ozeonix.com/services");
+    assert.equal(buildCanonicalLink("/en-np/services").href, "https://ozeonix.com/en-np/services");
+    assert.equal(buildCanonicalLink("/en/services").href, "https://ozeonix.com/en/services");
   });
 });
 
@@ -236,11 +324,31 @@ describe("File Architecture & Routing Integrity", () => {
     }
   });
 
-  it("updates sitemaps to include all regional URLs and omit pricing", () => {
+  it("updates sitemaps with localized xhtml:link alternates and omits legacy/pricing URLs", () => {
     const sitemapXml = fs.readFileSync(path.join(root, "public", "sitemap.xml"), "utf-8");
-    assert.ok(sitemapXml.includes("https://ozeonix.com/np"), "Must include /np");
-    assert.ok(sitemapXml.includes("https://ozeonix.com/in"), "Must include /in");
-    assert.ok(sitemapXml.includes("https://ozeonix.com/global"), "Must include /global");
+    assert.ok(
+      sitemapXml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'),
+      "Must declare xhtml",
+    );
+    assert.ok(sitemapXml.includes("https://ozeonix.com/en"), "Must include /en");
+    assert.ok(sitemapXml.includes("https://ozeonix.com/en-np"), "Must include /en-np");
+    assert.ok(sitemapXml.includes('hreflang="en-NP"'), "Must include xhtml:link en-NP");
+    assert.ok(sitemapXml.includes('hreflang="x-default"'), "Must include xhtml:link x-default");
+    assert.strictEqual(
+      sitemapXml.includes("<loc>https://ozeonix.com/np</loc>"),
+      false,
+      "Must omit legacy redirected /np",
+    );
+    assert.strictEqual(
+      sitemapXml.includes("<loc>https://ozeonix.com/in</loc>"),
+      false,
+      "Must omit paused legacy /in",
+    );
+    assert.strictEqual(
+      sitemapXml.includes("<loc>https://ozeonix.com/global</loc>"),
+      false,
+      "Must omit legacy redirected /global",
+    );
     assert.strictEqual(
       sitemapXml.includes("https://ozeonix.com/pricing"),
       false,

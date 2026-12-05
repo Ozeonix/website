@@ -4,17 +4,21 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   ScrollRestoration,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { detectLocaleFromPath, getLocaleConfig } from "../config/locales";
 
 import appCss from "../styles.css?url";
 import { reportOzeonixError } from "../lib/ozeonix-error-reporting";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import WhatsAppButton from "../components/WhatsAppButton.jsx";
+import CookieConsent from "../components/CookieConsent.jsx";
+import { CONSENT_COOKIE_NAME } from "../lib/consent";
 import { MarketProvider } from "../lib/market/MarketContext.jsx";
 import { applyRevealConfig } from "../lib/revealConfig";
 import { captureReferralCode } from "../lib/referral.js";
@@ -26,7 +30,7 @@ function NotFoundComponent() {
         <span className="oz-eyebrow">404</span>
         <h1>We couldn’t find that page</h1>
         <p className="oz-muted">The link may be broken, or the page may have moved.</p>
-        <Link to="/" className="oz-btn oz-btn--primary" style={{ marginTop: 16 }}>
+        <Link to="/en" className="oz-btn oz-btn--primary" style={{ marginTop: 16 }}>
           Go home
         </Link>
       </div>
@@ -57,7 +61,7 @@ function ErrorComponent({ error, reset }) {
           >
             Try again
           </button>
-          <Link to="/" className="oz-btn oz-btn--outline">
+          <Link to="/en" className="oz-btn oz-btn--outline">
             Go home
           </Link>
         </div>
@@ -128,6 +132,9 @@ export const Route = createRootRouteWithContext()({
     ],
     scripts: [
       {
+        children: `(function(){try{var dl=window.dataLayer=window.dataLayer||[];var c=document.cookie.match(/(?:^|;\\s*)${CONSENT_COOKIE_NAME}=([^;]*)/);var p=c&&c[1]?JSON.parse(decodeURIComponent(c[1])):null;var a=p&&p.analytics===true?'granted':'denied';var f=p&&p.preferences===false?'denied':'granted';dl.push(['consent','default',{analytics_storage:a,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:f,security_storage:'granted'}]);}catch(e){}})();`,
+      },
+      {
         children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
       },
       {
@@ -150,8 +157,12 @@ export const Route = createRootRouteWithContext()({
 });
 
 function RootShell({ children }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const localeSlug = detectLocaleFromPath(pathname);
+  const htmlLang = getLocaleConfig(localeSlug).htmlLang;
+
   return (
-    <html lang="en">
+    <html lang={htmlLang}>
       <head>
         <HeadContent />
       </head>
@@ -191,6 +202,7 @@ function RootComponent() {
         </main>
         <Footer />
         <WhatsAppButton />
+        <CookieConsent />
       </MarketProvider>
     </QueryClientProvider>
   );

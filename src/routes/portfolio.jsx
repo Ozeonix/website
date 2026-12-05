@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { useMarket } from "../lib/market/MarketContext";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   ExternalLink,
@@ -106,6 +107,8 @@ const PROJECTS = [
 ];
 
 function Portfolio() {
+  const { getLocalizedPath } = useMarket();
+  const contactPath = getLocalizedPath("/contact");
   return (
     <>
       {/* Hero */}
@@ -212,7 +215,7 @@ function Portfolio() {
                     ))}
                   </div>
                   <div style={{ marginTop: 20 }}>
-                    <Link to="/contact" className="oz-btn oz-btn--primary">
+                    <Link to={contactPath} className="oz-btn oz-btn--primary">
                       Request a walkthrough <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                   </div>
@@ -334,7 +337,7 @@ function Portfolio() {
                 flexWrap: "wrap",
               }}
             >
-              <Link to="/contact" className="oz-btn oz-btn--primary">
+              <Link to={contactPath} className="oz-btn oz-btn--primary">
                 Start a project <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--on-dark">

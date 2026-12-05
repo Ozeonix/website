@@ -36,6 +36,7 @@ import { Route as MarketServicesRouteImport } from './routes/$market.services'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedPartnerRouteImport } from './routes/_authenticated/partner'
 import { Route as EmailPreviewRouteImport } from './routes/email.preview'
+import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
 import { Route as PaymentFailedRouteImport } from './routes/payment.failed'
 import { Route as PaymentSuccessRouteImport } from './routes/payment.success'
@@ -179,6 +180,11 @@ const EmailPreviewRoute = EmailPreviewRouteImport.update({
   path: '/email/preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => IndustriesRoute,
+} as any)
 const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -253,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/services/erp-development': typeof ServicesErpDevelopmentRoute
   '/services/lms-platforms': typeof ServicesLmsPlatformsRoute
   '/$market/': typeof MarketIndexRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
@@ -265,7 +272,6 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/design-tokens': typeof DesignTokensRoute
   '/faq': typeof FaqRoute
-  '/industries': typeof IndustriesRouteWithChildren
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
@@ -287,6 +293,7 @@ export interface FileRoutesByTo {
   '/services/erp-development': typeof ServicesErpDevelopmentRoute
   '/services/lms-platforms': typeof ServicesLmsPlatformsRoute
   '/$market': typeof MarketIndexRoute
+  '/industries': typeof IndustriesIndexRoute
   '/services': typeof ServicesIndexRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
@@ -325,6 +332,7 @@ export interface FileRoutesById {
   '/services/erp-development': typeof ServicesErpDevelopmentRoute
   '/services/lms-platforms': typeof ServicesLmsPlatformsRoute
   '/$market/': typeof MarketIndexRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
@@ -363,6 +371,7 @@ export interface FileRouteTypes {
     | '/services/erp-development'
     | '/services/lms-platforms'
     | '/$market/'
+    | '/industries/'
     | '/services/'
     | '/api/public/contact'
   fileRoutesByTo: FileRoutesByTo
@@ -375,7 +384,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/design-tokens'
     | '/faq'
-    | '/industries'
     | '/portfolio'
     | '/privacy'
     | '/process'
@@ -397,6 +405,7 @@ export interface FileRouteTypes {
     | '/services/erp-development'
     | '/services/lms-platforms'
     | '/$market'
+    | '/industries'
     | '/services'
     | '/api/public/contact'
   id:
@@ -434,6 +443,7 @@ export interface FileRouteTypes {
     | '/services/erp-development'
     | '/services/lms-platforms'
     | '/$market/'
+    | '/industries/'
     | '/services/'
     | '/api/public/contact'
   fileRoutesById: FileRoutesById
@@ -656,6 +666,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmailPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/': {
+      id: '/industries/'
+      path: '/'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof IndustriesIndexRouteImport
+      parentRoute: typeof IndustriesRoute
+    }
     '/industries/$slug': {
       id: '/industries/$slug'
       path: '/$slug'
@@ -747,10 +764,12 @@ const MarketRouteWithChildren =
 
 interface IndustriesRouteChildren {
   IndustriesSlugRoute: typeof IndustriesSlugRoute
+  IndustriesIndexRoute: typeof IndustriesIndexRoute
 }
 
 const IndustriesRouteChildren: IndustriesRouteChildren = {
   IndustriesSlugRoute: IndustriesSlugRoute,
+  IndustriesIndexRoute: IndustriesIndexRoute,
 }
 
 const IndustriesRouteWithChildren = IndustriesRoute._addFileChildren(

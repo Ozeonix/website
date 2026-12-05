@@ -222,24 +222,25 @@ export default function ProjectBriefForm({ formLocation = "contact_page", headin
         <legend className="oz-field__legend">
           <label htmlFor={id("city")}>City / Region</label>
         </legend>
-        <select
+        <input
           id={id("city")}
           name="city"
+          type="text"
           autoComplete="address-level2"
-          defaultValue=""
+          list={`${id("city")}-list`}
+          placeholder={marketCode === "NP" ? "e.g. Kathmandu, Janakpur" : "e.g. London, New York"}
+          maxLength={120}
           required
           aria-required="true"
           aria-invalid={!!errors.city}
           aria-describedby={describedBy("city")}
           onChange={() => clearError("city")}
-        >
-          <option value="" disabled>
-            Select your city / region
-          </option>
+        />
+        <datalist id={`${id("city")}-list`}>
           {CITIES.map((item) => (
-            <option key={item}>{item}</option>
+            <option key={item} value={item} />
           ))}
-        </select>
+        </datalist>
         {errorFor("city")}
       </fieldset>
       <fieldset className={fieldClass("requirements", true)}>

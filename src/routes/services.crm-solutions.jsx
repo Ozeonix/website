@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { useMarket } from "../lib/market/MarketContext";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   Users,
@@ -136,6 +137,7 @@ const WHY_US = [
 ];
 
 function CrmSolutions() {
+  const { getLocalizedPath } = useMarket();
   return (
     <>
       {/* Hero */}
@@ -143,8 +145,8 @@ function CrmSolutions() {
         <div className="oz-container">
           <Breadcrumbs
             items={[
-              { label: "Home", to: "/" },
-              { label: "Services", to: "/services" },
+              { label: "Home", to: getLocalizedPath("/") },
+              { label: "Services", to: getLocalizedPath("/services") },
               { label: "CRM Solutions" },
             ]}
           />
@@ -163,7 +165,7 @@ function CrmSolutions() {
                   and nothing slips through the cracks.
                 </p>
                 <div className="oz-open__actions">
-                  <Link to="/contact" className="oz-btn oz-btn--primary">
+                  <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
                     Get a free demo <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                   <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--outline">
@@ -353,7 +355,7 @@ function CrmSolutions() {
                 flexWrap: "wrap",
               }}
             >
-              <Link to="/contact" className="oz-btn oz-btn--primary">
+              <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
                 Request a free demo <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--on-dark">

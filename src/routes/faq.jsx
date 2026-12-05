@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
 import { useState } from "react";
+import { useMarket } from "../lib/market/MarketContext";
 import { ChevronDown, MessageCircle, ArrowRight } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 
@@ -181,6 +182,8 @@ function FaqItem({ q, a }) {
 }
 
 function FAQ() {
+  const { getLocalizedPath } = useMarket();
+  const contactPath = getLocalizedPath("/contact");
   return (
     <>
       {/* Hero */}
@@ -208,7 +211,7 @@ function FAQ() {
                   >
                     <MessageCircle size={16} aria-hidden="true" /> WhatsApp us
                   </a>
-                  <Link to="/contact" className="oz-btn oz-btn--outline">
+                  <Link to={contactPath} className="oz-btn oz-btn--outline">
                     Send a message
                   </Link>
                 </div>
@@ -271,7 +274,7 @@ function FAQ() {
                 flexWrap: "wrap",
               }}
             >
-              <Link to="/contact" className="oz-btn oz-btn--primary">
+              <Link to={contactPath} className="oz-btn oz-btn--primary">
                 Contact us <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--on-dark">

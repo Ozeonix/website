@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { useMarket } from "../lib/market/MarketContext";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   Factory,
@@ -243,6 +244,7 @@ const WHY_US_POINTS = [
 ];
 
 function ErpDevelopment() {
+  const { getLocalizedPath } = useMarket();
   return (
     <>
       {/* Hero */}
@@ -250,8 +252,8 @@ function ErpDevelopment() {
         <div className="oz-container">
           <Breadcrumbs
             items={[
-              { label: "Home", to: "/" },
-              { label: "Services", to: "/services" },
+              { label: "Home", to: getLocalizedPath("/") },
+              { label: "Services", to: getLocalizedPath("/services") },
               { label: "ERP Development" },
             ]}
           />
@@ -270,7 +272,7 @@ function ErpDevelopment() {
                   platform.
                 </p>
                 <div className="oz-open__actions">
-                  <Link to="/contact" className="oz-btn oz-btn--primary">
+                  <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
                     Get a free consultation <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                   <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--outline">
@@ -883,7 +885,7 @@ function ErpDevelopment() {
                 flexWrap: "wrap",
               }}
             >
-              <Link to="/contact" className="oz-btn oz-btn--primary">
+              <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
                 Book a free consultation <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--on-dark">

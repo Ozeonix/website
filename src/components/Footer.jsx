@@ -1,22 +1,18 @@
 import { useState } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { ChevronRight, MapPin, Phone, Mail, Check } from "lucide-react";
 import logoAsset from "../assets/ozeonix-infinity-footer-logo.png.asset.json";
 import { useMarket } from "../lib/market/MarketContext";
+import { openCookieSettings } from "../lib/consent";
 import MarketSelector from "./MarketSelector.jsx";
 
 export default function Footer() {
-  const { currentMarket } = useMarket();
-  const location = useLocation();
-  const currentPath = location.pathname;
+  const { currentMarket, getLocalizedPath } = useMarket();
   const year = new Date().getFullYear();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  const homePath = (() => {
-    const match = currentPath?.match(/^\/(np|in|global)(\/.*)?$/i);
-    return match ? `/${match[1].toLowerCase()}` : "/";
-  })();
+  const homePath = getLocalizedPath("/");
 
   const handleLogoClick = () => {
     if (typeof window !== "undefined") {
@@ -244,7 +240,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="oz-footer__nav-link">
+                  <Link to={getLocalizedPath("/about")} className="oz-footer__nav-link">
                     <ChevronRight size={13} className="oz-footer__arrow" aria-hidden="true" />
                     <span>About</span>
                   </Link>
@@ -256,7 +252,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/contact" className="oz-footer__nav-link">
+                  <Link to={getLocalizedPath("/contact")} className="oz-footer__nav-link">
                     <ChevronRight size={13} className="oz-footer__arrow" aria-hidden="true" />
                     <span>Contact</span>
                   </Link>
@@ -273,7 +269,7 @@ export default function Footer() {
             <nav aria-label="Solutions">
               <ul className="oz-footer__nav-list">
                 <li>
-                  <Link to="/services" className="oz-footer__nav-link">
+                  <Link to={getLocalizedPath("/services")} className="oz-footer__nav-link">
                     <ChevronRight size={13} className="oz-footer__arrow" aria-hidden="true" />
                     <span>Services</span>
                   </Link>
@@ -474,6 +470,13 @@ export default function Footer() {
               <Link to="/cookies" className="oz-footer__legal-link">
                 Cookie Policy
               </Link>
+              <button
+                type="button"
+                onClick={openCookieSettings}
+                className="oz-footer__legal-link oz-footer__legal-link--btn"
+              >
+                Cookie Settings
+              </button>
             </nav>
           </div>
         </div>

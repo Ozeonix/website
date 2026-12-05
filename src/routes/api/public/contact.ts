@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { COUNTRIES, CITIES, REQUIREMENTS, START_TIMES } from "@/lib/constants";
+import { checkRateLimit } from "@/lib/cache.server";
+import { COUNTRIES, REQUIREMENTS, START_TIMES } from "@/lib/constants";
 
 // Public contact form endpoint.
 // - Validates input with Zod
@@ -28,7 +29,7 @@ const bodySchema = z.object({
     .refine((v) => !v || phoneRegex.test(v), { message: "Invalid phone" }),
   company: z.string().trim().max(120).optional().or(z.literal("")),
   country: oneOf(COUNTRIES, "Please select a country."),
-  city: oneOf(CITIES, "Please select a city / region."),
+  city: z.string().trim().min(2, "Please enter your city / region.").max(120),
   requirements: oneOf(REQUIREMENTS, "Please choose a requirement."),
   start_time: oneOf(START_TIMES, "Please select when you want to start."),
   budget: z.string().trim().min(1, "Please enter your approximate budget.").max(80),
@@ -44,18 +45,8 @@ const bodySchema = z.object({
   website: z.string().max(200).optional(),
 });
 
-// Simple sliding-window per-IP rate limit (per worker instance).
-const RATE_WINDOW_MS = 60_000;
+const RATE_WINDOW_SECONDS = 60;
 const RATE_MAX = 5;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const arr = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  arr.push(now);
-  hits.set(ip, arr);
-  return arr.length > RATE_MAX;
-}
 
 export const Route = createFileRoute("/api/public/contact")({
   server: {
@@ -65,10 +56,21 @@ export const Route = createFileRoute("/api/public/contact")({
           request.headers.get("cf-connecting-ip") ||
           request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
           "unknown";
-        if (rateLimited(ip)) {
+        const { allowed, remaining } = await checkRateLimit(
+          `rl:contact:${ip}`,
+          RATE_MAX,
+          RATE_WINDOW_SECONDS,
+        );
+        if (!allowed) {
           return Response.json(
             { ok: false, error: "Too many requests. Please try again shortly." },
-            { status: 429 },
+            {
+              status: 429,
+              headers: {
+                "Retry-After": String(RATE_WINDOW_SECONDS),
+                "X-RateLimit-Remaining": String(remaining),
+              },
+            },
           );
         }
 

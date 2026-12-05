@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMarket } from "@/lib/market/MarketContext";
 
 export const Route = createFileRoute("/payment/failed")({
   head: () => ({
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/payment/failed")({
 });
 
 function PaymentFailed() {
+  const { getLocalizedPath } = useMarket();
   return (
     <section className="oz-section" aria-label="Payment cancelled">
       <div className="oz-container" style={{ display: "grid", gap: 16, maxWidth: 640 }}>
@@ -33,10 +35,10 @@ function PaymentFailed() {
           try again, or reach out and we will send you a payment link directly.
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <Link to="/contact" className="oz-btn oz-btn--primary">
+          <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
             Contact support
           </Link>
-          <Link to="/" className="oz-btn oz-btn--outline">
+          <Link to={getLocalizedPath("/")} className="oz-btn oz-btn--outline">
             Back to home
           </Link>
         </div>

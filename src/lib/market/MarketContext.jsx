@@ -10,6 +10,12 @@ import {
   setMarketCookie,
   detectClientFallbackMarket,
 } from "../../services/CountryDetectionService";
+import {
+  getLocaleConfig,
+  localeSlugToMarketCode,
+  marketCodeToLocaleSlug,
+} from "../../config/locales";
+import { hasRegionalVariants, normalizePathWithoutMarket } from "../seo";
 
 const MarketContext = createContext(null);
 
@@ -50,7 +56,8 @@ export function MarketProvider({ children, routeMarket }) {
   }, [routeMarket]);
 
   const switchMarket = useCallback((targetMarket) => {
-    const normalized = normalizeMarketCode(targetMarket);
+    const raw = normalizeMarketCode(targetMarket);
+    const normalized = raw === "IN" ? "GLOBAL" : raw;
     setActiveMarketCode(normalized);
     setMarketCookie(normalized);
 
@@ -59,45 +66,35 @@ export function MarketProvider({ children, routeMarket }) {
     const currentPath = window.location.pathname;
     const search = window.location.search || "";
     const hash = window.location.hash || "";
+    const targetSlug = marketCodeToLocaleSlug(normalized);
 
-    // Parse whether current path is market-prefixed
-    const prefixMatch = currentPath.match(/^\/(np|in|global)(\/.*)?$/i);
-    const targetPrefix = `/${normalized.toLowerCase()}`;
+    const stripped = normalizePathWithoutMarket(currentPath);
+    const suffix = stripped === "/" ? "" : stripped;
+    const newPath = hasRegionalVariants(stripped)
+      ? `/${targetSlug}${suffix}`
+      : `/${targetSlug}`;
 
-    let newPath = currentPath;
-    if (prefixMatch) {
-      const remainder = prefixMatch[2] || "";
-      newPath = `${targetPrefix}${remainder}`;
-    } else {
-      // Current path is root or subpage like /about, /pricing, /contact, /services
-      if (currentPath === "/" || currentPath === "") {
-        newPath = targetPrefix;
-      } else {
-        newPath = `${targetPrefix}${currentPath}`;
-      }
-    }
-
-    // Clean up double slashes if any
-    newPath = newPath.replace(/\/+/g, "/");
-    window.location.href = `${newPath}${search}${hash}`;
+    window.location.href = `${newPath.replace(/\/+/g, "/")}${search}${hash}`;
   }, []);
 
   const getLocalizedPath = useCallback(
     (path, targetMarket) => {
-      const code = targetMarket ? normalizeMarketCode(targetMarket) : activeMarketCode;
-      const targetPrefix = `/${code.toLowerCase()}`;
+      const code = targetMarket
+        ? normalizeMarketCode(targetMarket)
+        : localeSlugToMarketCode(marketCodeToLocaleSlug(activeMarketCode));
+      const targetSlug = marketCodeToLocaleSlug(code === "IN" ? "GLOBAL" : code);
+      const stripped = normalizePathWithoutMarket(path);
 
-      // Clean input path
-      const cleanPath = path.startsWith("/") ? path : `/${path}`;
-
-      // If already prefixed with another market, strip it
-      const stripped = cleanPath.replace(/^\/(np|in|global)/i, "");
-
-      if (!stripped || stripped === "/") {
-        return targetPrefix;
+      // Non-localized routes stay cleanly at root without nonexistent /en-np/* prefixes
+      if (!hasRegionalVariants(stripped)) {
+        return stripped;
       }
 
-      return `${targetPrefix}${stripped}`.replace(/\/+/g, "/");
+      if (stripped === "/") {
+        return `/${targetSlug}`;
+      }
+
+      return `/${targetSlug}${stripped}`.replace(/\/+/g, "/");
     },
     [activeMarketCode],
   );
@@ -106,17 +103,23 @@ export function MarketProvider({ children, routeMarket }) {
     return getMarketConfig(activeMarketCode);
   }, [activeMarketCode]);
 
+  const localeConfig = useMemo(() => {
+    return getLocaleConfig(marketCodeToLocaleSlug(activeMarketCode));
+  }, [activeMarketCode]);
+
   const value = useMemo(
     () => ({
       marketCode: activeMarketCode,
+      localeSlug: localeConfig.slug,
+      localeConfig,
       currentMarket,
       switchMarket,
       getLocalizedPath,
       isNepal: activeMarketCode === "NP",
-      isIndia: activeMarketCode === "IN",
+      isIndia: false,
       isGlobal: activeMarketCode === "GLOBAL",
     }),
-    [activeMarketCode, currentMarket, switchMarket, getLocalizedPath],
+    [activeMarketCode, localeConfig, currentMarket, switchMarket, getLocalizedPath],
   );
 
   return <MarketContext.Provider value={value}>{children}</MarketContext.Provider>;
@@ -125,12 +128,13 @@ export function MarketProvider({ children, routeMarket }) {
 export function useMarket() {
   const context = useContext(MarketContext);
   if (!context) {
-    // Return safe fallback if used outside Provider
     return {
       marketCode: "GLOBAL",
+      localeSlug: "en",
+      localeConfig: getLocaleConfig("en"),
       currentMarket: MARKETS.GLOBAL,
       switchMarket: () => {},
-      getLocalizedPath: (p) => p,
+      getLocalizedPath: (p) => (hasRegionalVariants(p) ? `/en${p === "/" ? "" : p}` : p),
       isNepal: false,
       isIndia: false,
       isGlobal: true,

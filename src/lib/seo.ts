@@ -1,4 +1,6 @@
 import { getMarketConfig, type MarketCode } from "../config/markets.ts";
+import { getLocaleConfig, PUBLISHED_LOCALES, type PublishedLocaleSlug } from "../config/locales.ts";
+import { resolveSocialMetadata, SITE_SOCIAL_DEFAULTS } from "../config/social-metadata.ts";
 
 export interface HreflangLink {
   rel: "alternate";
@@ -17,29 +19,29 @@ export interface BreadcrumbItem {
 }
 
 export const BASE_URL = "https://ozeonix.com";
-export const DEFAULT_OG_IMAGE = `${BASE_URL}/assets/og-image.png`;
+export const DEFAULT_OG_IMAGE = SITE_SOCIAL_DEFAULTS.defaultImage;
 
 const REGIONAL_BASE_PATHS = new Set(["/", "/about", "/services", "/contact"]);
 
 /**
- * Normalizes a path by removing any /np, /in, or /global market prefix.
+ * Normalizes a path by removing any locale (/en, /en-np) or legacy (/np, /in, /global) prefix.
  */
 export function normalizePathWithoutMarket(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  const stripped = clean.replace(/^\/(np|in|global)/i, "");
+  const stripped = clean.replace(/^\/(en-np|en|np|in|global)(?=\/|$)/i, "");
   return stripped === "" ? "/" : stripped;
 }
 
 /**
- * Returns true when a normalized path has dedicated /np, /in, and /global route variants.
+ * Returns true when a normalized path has dedicated localized route variants (/en and /en-np).
  */
 export function hasRegionalVariants(path: string): boolean {
   return REGIONAL_BASE_PATHS.has(normalizePathWithoutMarket(path));
 }
 
 /**
- * Generates reciprocal hreflang links for routes with regional variants,
- * or safe self-referencing en / x-default alternates for non-regional routes.
+ * Generates reciprocal hreflang links for published locales (/en, /en-np) and x-default (/en),
+ * or safe self-referencing en / x-default alternates for non-localized global routes.
  */
 export function buildHreflangLinks(path: string): HreflangLink[] {
   const norm = normalizePathWithoutMarket(path);
@@ -63,23 +65,18 @@ export function buildHreflangLinks(path: string): HreflangLink[] {
   return [
     {
       rel: "alternate",
-      hrefLang: "en-NP",
-      href: `${BASE_URL}/np${suffix}`,
-    },
-    {
-      rel: "alternate",
-      hrefLang: "en-IN",
-      href: `${BASE_URL}/in${suffix}`,
-    },
-    {
-      rel: "alternate",
       hrefLang: "en",
-      href: `${BASE_URL}/global${suffix}`,
+      href: `${BASE_URL}/en${suffix}`,
+    },
+    {
+      rel: "alternate",
+      hrefLang: "en-NP",
+      href: `${BASE_URL}/en-np${suffix}`,
     },
     {
       rel: "alternate",
       hrefLang: "x-default",
-      href: `${BASE_URL}${norm}`,
+      href: `${BASE_URL}/en${suffix}`,
     },
   ];
 }
@@ -88,7 +85,8 @@ export function buildHreflangLinks(path: string): HreflangLink[] {
  * Generates canonical link for a given route path.
  */
 export function buildCanonicalLink(path: string): CanonicalLink {
-  const clean = path.startsWith("/") ? path : `/${path}`;
+  const withSlash = path.startsWith("/") ? path : `/${path}`;
+  const clean = withSlash.length > 1 ? withSlash.replace(/\/+$/, "") : withSlash;
   return {
     rel: "canonical",
     href: `${BASE_URL}${clean}`,
@@ -118,7 +116,9 @@ export interface SeoHeadInput {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogLocale?: string;
+  contentLanguage?: string;
   type?: string;
   robots?: string;
   includeHreflang?: boolean;
@@ -127,7 +127,7 @@ export interface SeoHeadInput {
 }
 
 /**
- * Centralized SEO head builder for TanStack Router routes.
+ * Centralized SEO & Open Graph head builder for TanStack Router routes.
  */
 export function buildSeoHead({
   path,
@@ -135,9 +135,11 @@ export function buildSeoHead({
   description,
   ogTitle,
   ogDescription,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage,
+  ogImageAlt,
   ogLocale = "en_US",
-  type = "website",
+  contentLanguage = "en",
+  type,
   robots,
   includeHreflang = true,
   extraLinks = [],
@@ -145,28 +147,45 @@ export function buildSeoHead({
 }: SeoHeadInput) {
   const canonical = buildCanonicalLink(path);
   const hreflangs = includeHreflang ? buildHreflangLinks(path) : [];
-  const socialTitle = ogTitle || title;
-  const socialDesc = ogDescription || description;
+  const social = resolveSocialMetadata({
+    path,
+    seoTitle: title,
+    seoDescription: description,
+    ogTitle,
+    ogDescription,
+    ogImage,
+    ogImageAlt,
+    type,
+  });
+
+  const alternateOgLocales = hasRegionalVariants(path)
+    ? Object.values(PUBLISHED_LOCALES)
+        .map((loc) => loc.ogLocale)
+        .filter((loc) => loc !== ogLocale)
+    : [];
 
   const meta: Array<Record<string, string>> = [
     { title },
     { name: "description", content: description },
-    { property: "og:title", content: socialTitle },
-    { property: "og:description", content: socialDesc },
-    { property: "og:type", content: type },
+    { httpEquiv: "content-language", content: contentLanguage },
+    { property: "og:site_name", content: social.siteName },
+    { property: "og:title", content: social.title },
+    { property: "og:description", content: social.description },
+    { property: "og:type", content: social.type },
     { property: "og:url", content: canonical.href },
     { property: "og:locale", content: ogLocale },
-    { property: "og:image", content: ogImage },
-    { property: "og:image:width", content: "1200" },
-    { property: "og:image:height", content: "630" },
-    {
-      property: "og:image:alt",
-      content: "Ozeonix Infinity - Custom CRM, ERP, LMS, Web & Mobile Apps",
-    },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: socialTitle },
-    { name: "twitter:description", content: socialDesc },
-    { name: "twitter:image", content: ogImage },
+    ...alternateOgLocales.map((alt) => ({ property: "og:locale:alternate", content: alt })),
+    { property: "og:image", content: social.image },
+    { property: "og:image:secure_url", content: social.image },
+    { property: "og:image:type", content: social.imageType },
+    { property: "og:image:width", content: social.imageWidth },
+    { property: "og:image:height", content: social.imageHeight },
+    { property: "og:image:alt", content: social.imageAlt },
+    { name: "twitter:card", content: social.twitterCard },
+    { name: "twitter:title", content: social.title },
+    { name: "twitter:description", content: social.description },
+    { name: "twitter:image", content: social.image },
+    { name: "twitter:image:alt", content: social.imageAlt },
   ];
 
   if (robots) {
@@ -193,7 +212,69 @@ export function buildSeoHead({
 }
 
 /**
- * Helper to build TanStack Router head configuration with international SEO metadata.
+ * Helper to build TanStack Router head configuration for a published locale (/en, /en-np).
+ */
+export function buildLocaleHead({
+  path,
+  localeSlug,
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogImageAlt,
+  extraLinks = [],
+  jsonLd = [],
+}: {
+  path: string;
+  localeSlug: PublishedLocaleSlug;
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  extraLinks?: Array<Record<string, string>>;
+  jsonLd?: Array<Record<string, unknown>>;
+}) {
+  const locale = getLocaleConfig(localeSlug);
+  const norm = normalizePathWithoutMarket(path);
+  const pageTitle =
+    title ||
+    (norm === "/about"
+      ? locale.seo.aboutTitle
+      : norm === "/services"
+        ? locale.seo.servicesTitle
+        : norm === "/contact"
+          ? locale.seo.contactTitle
+          : locale.seo.homeTitle);
+  const pageDesc =
+    description ||
+    (norm === "/about"
+      ? locale.seo.aboutDescription
+      : norm === "/services"
+        ? locale.seo.servicesDescription
+        : norm === "/contact"
+          ? locale.seo.contactDescription
+          : locale.seo.homeDescription);
+
+  return buildSeoHead({
+    path,
+    title: pageTitle,
+    description: pageDesc,
+    ogTitle,
+    ogDescription,
+    ogImage,
+    ogImageAlt,
+    ogLocale: locale.ogLocale,
+    contentLanguage: locale.htmlLang,
+    extraLinks,
+    jsonLd,
+  });
+}
+
+/**
+ * Backwards-compatible wrapper that builds market head metadata aligned to active locales.
  */
 export function buildMarketHead({
   path,
@@ -210,19 +291,16 @@ export function buildMarketHead({
   extraLinks?: Array<Record<string, string>>;
   jsonLd?: Array<Record<string, unknown>>;
 }) {
+  const localeSlug: PublishedLocaleSlug = marketCode === "NP" ? "en-np" : "en";
   const market = marketCode ? getMarketConfig(marketCode) : null;
-  const pageTitle = title || market?.metaTitle || "Ozeonix Infinity | Global Technology Company";
-  const pageDesc =
-    description ||
-    market?.metaDesc ||
-    "Custom CRM, ERP, LMS, web and mobile app development company.";
-  const ogLocale = marketCode === "NP" ? "en_NP" : marketCode === "IN" ? "en_IN" : "en_US";
+  const locale = getLocaleConfig(localeSlug);
 
   return buildSeoHead({
     path,
-    title: pageTitle,
-    description: pageDesc,
-    ogLocale,
+    title: title || locale.seo.homeTitle || market?.metaTitle || "Ozeonix Infinity",
+    description: description || locale.seo.homeDescription || market?.metaDesc || "",
+    ogLocale: locale.ogLocale,
+    contentLanguage: locale.htmlLang,
     extraLinks,
     jsonLd,
   });

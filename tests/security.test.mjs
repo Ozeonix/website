@@ -56,5 +56,60 @@ describe("Security & Middleware Integrity", () => {
     assert.ok(serverContent.includes("X-Frame-Options"), "Must set X-Frame-Options");
     assert.ok(serverContent.includes("Referrer-Policy"), "Must set Referrer-Policy");
     assert.ok(serverContent.includes("Permissions-Policy"), "Must set Permissions-Policy");
+    assert.ok(
+      serverContent.includes("X-Robots-Tag"),
+      "Must set X-Robots-Tag on staging/preview hosts",
+    );
+  });
+
+  it("bounded L1 LRU cache enforces entry and size limits and rate limiting", async () => {
+    const { l1Get, l1Set, checkRateLimit, getCacheStats, clearL1Cache } =
+      await import("../src/lib/cache.server.ts");
+
+    clearL1Cache();
+
+    // Evicts oldest keys past MAX_L1_ENTRIES (200)
+    for (let i = 0; i < 205; i += 1) {
+      l1Set(`k:${i}`, `v:${i}`, 60);
+    }
+    const statsAfterInsert = getCacheStats();
+    assert.strictEqual(statsAfterInsert.entries, 200, "L1 cache must strictly cap at 200 entries");
+    assert.strictEqual(l1Get("k:0"), null, "Oldest entry k:0 must be evicted");
+    assert.strictEqual(l1Get("k:204"), "v:204", "Most recent entry k:204 must remain");
+
+    // Rejects oversized single entries (> 192 KB)
+    const oversized = "x".repeat(194 * 1024);
+    l1Set("too-big", oversized, 60);
+    assert.strictEqual(l1Get("too-big"), null, "Oversized entries must not pollute L1 memory");
+
+    // Rate limiting allows up to maxRequests then blocks
+    clearL1Cache();
+    for (let i = 1; i <= 5; i += 1) {
+      const res = await checkRateLimit("rl:test:1.2.3.4", 5, 60);
+      assert.strictEqual(res.allowed, true, `Request ${i} should be allowed`);
+    }
+    const blocked = await checkRateLimit("rl:test:1.2.3.4", 5, 60);
+    assert.strictEqual(blocked.allowed, false, "6th request must be rate limited");
+    assert.strictEqual(blocked.remaining, 0);
+
+    clearL1Cache();
+  });
+
+  it("cookie consent mode v2 defaults before GTM and Cookie Settings is exposed in Footer", () => {
+    const rootContent = fs.readFileSync(path.join(rootDir, "src", "routes", "__root.jsx"), "utf-8");
+    const consentDefaultIdx = rootContent.indexOf("['consent','default'");
+    const gtmIdx = rootContent.indexOf("gtm.js");
+    assert.ok(consentDefaultIdx !== -1, "__root.jsx must set Consent Mode v2 default");
+    assert.ok(gtmIdx !== -1 && consentDefaultIdx < gtmIdx, "Consent default must run before GTM");
+    assert.ok(rootContent.includes("<CookieConsent"), "__root.jsx must render <CookieConsent />");
+
+    const footerContent = fs.readFileSync(
+      path.join(rootDir, "src", "components", "Footer.jsx"),
+      "utf-8",
+    );
+    assert.ok(
+      footerContent.includes("openCookieSettings") && footerContent.includes("Cookie Settings"),
+      "Footer must include Cookie Settings button wired to openCookieSettings",
+    );
   });
 });

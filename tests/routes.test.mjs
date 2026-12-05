@@ -13,6 +13,7 @@ describe("Route Files & Structured Data Integrity", () => {
     "services.index.jsx",
     "careers.jsx",
     "industries.jsx",
+    "industries.index.jsx",
     "industries.$slug.jsx",
     "about.jsx",
     "contact.jsx",
@@ -184,6 +185,45 @@ describe("Route Files & Structured Data Integrity", () => {
     assert.ok(
       contextContent.includes('normalized === "IN" ? "GLOBAL" : normalized'),
       "MarketContext must map IN route/cookie fallback to GLOBAL",
+    );
+  });
+
+  it("internal Links avoid redirecting legacy root paths", () => {
+    const scanDirs = [path.join(rootDir, "src", "routes"), path.join(rootDir, "src", "components")];
+    const offending = [];
+    const legacyLinkRe =
+      /to="\/(?:about|services|contact|np|in|global)?"|to="\/(?:np|in|global)\//g;
+
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(jsx|tsx|js|ts)$/.test(entry.name)) {
+          const text = fs.readFileSync(full, "utf-8");
+          const matches = text.match(legacyLinkRe);
+          if (matches) {
+            offending.push(`${path.relative(rootDir, full)}: ${matches.join(", ")}`);
+          }
+        }
+      }
+    };
+
+    for (const d of scanDirs) walk(d);
+    assert.deepStrictEqual(
+      offending,
+      [],
+      `Found internal <Link> pointing to 301-redirected root/legacy routes:\n${offending.join("\n")}`,
+    );
+  });
+
+  it("industries.$slug loader strips non-serializable React Icon component", () => {
+    const slugContent = fs.readFileSync(
+      path.join(rootDir, "src", "routes", "industries.$slug.jsx"),
+      "utf-8",
+    );
+    assert.ok(
+      slugContent.includes("slug: item.slug, label: item.label"),
+      "industries.$slug loader must return plain serializable fields without React Icon component",
     );
   });
 });

@@ -336,7 +336,10 @@ export default function HomePageView() {
               const IconComp = link.icon;
               return (
                 <Reveal key={link.to} index={idx} as="div" className="oz-home-quicklink-slot">
-                  <Link to={link.to} className="oz-home-quicklink-card">
+                  <Link
+                    to={link.to === "/services" ? getLocalizedPath("/services") : link.to}
+                    className="oz-home-quicklink-card"
+                  >
                     <div className="oz-home-quicklink__icon-box" aria-hidden="true">
                       <IconComp size={20} />
                     </div>
@@ -377,7 +380,7 @@ export default function HomePageView() {
                     <strong>Practical fit</strong>
                     {s.proof}
                   </p>
-                  <Link to="/services" className="oz-home-solution__link">
+                  <Link to={getLocalizedPath("/services")} className="oz-home-solution__link">
                     Explore this capability <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </article>

@@ -16,6 +16,8 @@ import {
 import logoAsset from "../assets/ozeonix-infinity-nav-logo.png.asset.json";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 import { useAuth } from "../hooks/useAuth.jsx";
+import { useMarket } from "../lib/market/MarketContext";
+import { normalizePathWithoutMarket } from "../lib/seo";
 
 export const INDUSTRY_ITEMS = [
   {
@@ -91,6 +93,7 @@ const MENUS = [
 
 export default function Navbar() {
   const { user } = useAuth();
+  const { getLocalizedPath } = useMarket();
   const location = useLocation();
   const currentPath = location.pathname;
   const [open, setOpen] = useState(false);
@@ -101,10 +104,8 @@ export default function Navbar() {
   const triggerRefs = useRef({});
   const mobileToggleRef = useRef(null);
 
-  const homePath = (() => {
-    const match = currentPath?.match(/^\/(np|in|global)(\/.*)?$/i);
-    return match ? `/${match[1].toLowerCase()}` : "/";
-  })();
+  const homePath = getLocalizedPath("/");
+  const normalizedPath = normalizePathWithoutMarket(currentPath);
 
   const handleLogoClick = () => {
     setOpen(false);
@@ -199,15 +200,15 @@ export default function Navbar() {
                   c.params?.slug
                     ? currentPath.includes(c.params.slug)
                     : c.to === "/"
-                      ? currentPath === "/"
-                      : currentPath === c.to || currentPath.startsWith(c.to + "/"),
+                      ? normalizedPath === "/"
+                      : normalizedPath === c.to || normalizedPath.startsWith(c.to + "/"),
                 )
               : false;
 
             const isDirectActive = m.to
               ? m.to === "/"
-                ? currentPath === "/"
-                : currentPath === m.to || currentPath.startsWith(m.to + "/")
+                ? normalizedPath === "/"
+                : normalizedPath === m.to || normalizedPath.startsWith(m.to + "/")
               : false;
 
             return children ? (
@@ -261,7 +262,7 @@ export default function Navbar() {
                     {children.map((c) => (
                       <Link
                         key={c.label + (c.params?.slug ?? c.to)}
-                        to={c.to}
+                        to={c.params ? c.to : getLocalizedPath(c.to)}
                         params={c.params}
                         className="oz-dropdown__item"
                         role="menuitem"
@@ -285,7 +286,7 @@ export default function Navbar() {
             ) : (
               <Link
                 key={m.to}
-                to={m.to}
+                to={getLocalizedPath(m.to)}
                 className={isDirectActive ? "active" : ""}
                 activeProps={{ className: "active" }}
                 activeOptions={{ exact: m.to === "/" }}
@@ -375,7 +376,7 @@ export default function Navbar() {
                       {children.map((c) => (
                         <Link
                           key={c.label + (c.params?.slug ?? c.to)}
-                          to={c.to}
+                          to={c.params ? c.to : getLocalizedPath(c.to)}
                           params={c.params}
                           onClick={() => setOpen(false)}
                           className="oz-nav__mgroup-item"
@@ -390,13 +391,13 @@ export default function Navbar() {
                   )}
                 </div>
               ) : (
-                <Link key={m.to} to={m.to} onClick={() => setOpen(false)}>
+                <Link key={m.to} to={getLocalizedPath(m.to)} onClick={() => setOpen(false)}>
                   {m.label}
                 </Link>
               );
             })}
             <Link
-              to="/contact"
+              to={getLocalizedPath("/contact")}
               onClick={() => setOpen(false)}
               className="oz-btn oz-btn--primary oz-nav__mobile-cta"
             >

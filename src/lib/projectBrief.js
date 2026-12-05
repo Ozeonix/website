@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CITIES, COUNTRIES, REQUIREMENTS, START_TIMES } from "./constants.js";
+import { COUNTRIES, REQUIREMENTS, START_TIMES } from "./constants.js";
 
 export const PROJECT_BRIEF_FIELDS = [
   "name",
@@ -32,8 +32,15 @@ export const projectBriefSchema = z.object({
       message: "Enter a valid phone number.",
     }),
   company: z.string().trim().max(120, "Company name is too long.").optional().or(z.literal("")),
-  country: z.enum(COUNTRIES, { errorMap: () => ({ message: "Please select a country." }) }),
-  city: z.enum(CITIES, { errorMap: () => ({ message: "Please select a city or region." }) }),
+  country: z
+    .string()
+    .trim()
+    .refine((value) => COUNTRIES.includes(value), { message: "Please select a country." }),
+  city: z
+    .string()
+    .trim()
+    .min(2, "Please enter your city or region.")
+    .max(120, "City name is too long."),
   requirements: z.enum(REQUIREMENTS, {
     errorMap: () => ({ message: "Please choose a requirement." }),
   }),

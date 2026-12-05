@@ -1,4 +1,20 @@
 // Shared constants so forms across the site don't drift.
+import countryList from "country-list";
+
+const COUNTRY_NAME_ALIASES = {
+  "United Kingdom of Great Britain and Northern Ireland": "United Kingdom",
+  "United States of America": "United States",
+  "Korea (the Republic of)": "South Korea",
+  "Korea (the Democratic People's Republic of)": "North Korea",
+  "Tanzania, the United Republic of": "Tanzania",
+  "Taiwan (Province of China)": "Taiwan",
+  "Viet Nam": "Vietnam",
+};
+
+function normalizeCountryName(name) {
+  const withoutArticle = name.replace(/\s*\(the\)$/i, "").trim();
+  return COUNTRY_NAME_ALIASES[withoutArticle] || withoutArticle;
+}
 
 // Indian Rupee (₹) budget ranges. Keep in sync everywhere by importing this list.
 export const BUDGETS = [
@@ -10,20 +26,12 @@ export const BUDGETS = [
   "Not sure yet",
 ];
 
-// Country options for the project brief form.
-export const COUNTRIES = [
-  "Nepal",
-  "India",
-  "United States",
-  "United Kingdom",
-  "Australia",
-  "Canada",
-  "United Arab Emirates",
-  "Saudi Arabia",
-  "Qatar",
-  "Singapore",
-  "Other",
-];
+// Full ISO 3166-1 country list sourced from the open-source `country-list` package.
+const rawCountryNames = typeof countryList?.getNames === "function" ? countryList.getNames() : [];
+
+export const COUNTRIES = Object.freeze(
+  Array.from(new Set(rawCountryNames.map(normalizeCountryName))).sort((a, b) => a.localeCompare(b)),
+);
 
 // City / region options focused on Nepal and nearby key locations.
 export const CITIES = [

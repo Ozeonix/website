@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { verifyEsewaPayment } from "@/lib/payments.functions";
+import { useMarket } from "@/lib/market/MarketContext";
 
 export const Route = createFileRoute("/payment/success")({
   head: () => ({
@@ -29,6 +30,7 @@ function money(n) {
 }
 
 function PaymentSuccess() {
+  const { getLocalizedPath } = useMarket();
   const verify = useServerFn(verifyEsewaPayment);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
@@ -101,10 +103,10 @@ function PaymentSuccess() {
         )}
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <Link to="/" className="oz-btn oz-btn--primary">
+          <Link to={getLocalizedPath("/")} className="oz-btn oz-btn--primary">
             Back to home
           </Link>
-          <Link to="/contact" className="oz-btn oz-btn--outline">
+          <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--outline">
             Contact support
           </Link>
         </div>
