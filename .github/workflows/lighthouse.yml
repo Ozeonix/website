@@ -94,9 +94,6 @@ jobs:
             vite-${{ runner.os }}-
 
       - name: Build app
-        env:
-          VITE_SUPABASE_URL: https://ci.invalid
-          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
         run: bun run build
 
       - name: Start preview server
