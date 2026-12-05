@@ -126,11 +126,21 @@ export const Route = createRootRouteWithContext()({
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       {
+        rel: "preload",
+        as: "style",
+        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Mulish:wght@400;500;600;700;800&display=swap",
+      },
+      {
         rel: "stylesheet",
+        id: "oz-google-fonts",
+        media: "print",
         href: "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Mulish:wght@400;500;600;700;800&display=swap",
       },
     ],
     scripts: [
+      {
+        children: `(function(){var l=document.getElementById('oz-google-fonts');if(!l)return;var enable=function(){l.media='all';};if(l.sheet)enable();else l.addEventListener('load',enable,{once:true});})();`,
+      },
       {
         children: `(function(){try{var dl=window.dataLayer=window.dataLayer||[];var c=document.cookie.match(/(?:^|;\\s*)${CONSENT_COOKIE_NAME}=([^;]*)/);var p=c&&c[1]?JSON.parse(decodeURIComponent(c[1])):null;var a=p&&p.analytics===true?'granted':'denied';var f=p&&p.preferences===false?'denied':'granted';dl.push(['consent','default',{analytics_storage:a,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:f,security_storage:'granted'}]);}catch(e){}})();`,
       },
@@ -189,6 +199,16 @@ function RootComponent() {
   useEffect(() => {
     applyRevealConfig();
     captureReferralCode();
+
+    const root = document.documentElement;
+    const connection =
+      navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = connection?.saveData === true;
+    const slowNetwork =
+      connection?.effectiveType && /^(slow-2g|2g|3g)$/.test(connection.effectiveType);
+    const lowMemory = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
+    if (saveData || slowNetwork || lowMemory) root.classList.add("oz-lite");
+    return () => root.classList.remove("oz-lite");
   }, []);
   return (
     <QueryClientProvider client={queryClient}>

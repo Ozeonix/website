@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "@tanstack/react-router";
 import Reveal from "../Reveal.jsx";
 import ResponsiveImage from "../ResponsiveImage.jsx";
@@ -236,28 +236,17 @@ export const QUICK_LINKS = [
 export default function HomePageView() {
   const { currentMarket, getLocalizedPath } = useMarket();
 
-  // Slow-device / data-saver graceful fallback: mark <html> so animations pause.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const root = document.documentElement;
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const saveData = conn?.saveData === true;
-    const slowNet = conn?.effectiveType && /^(slow-2g|2g|3g)$/.test(conn.effectiveType);
-    const lowMem = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
-    if (saveData || slowNet || lowMem) root.classList.add("oz-lite");
-    return () => root.classList.remove("oz-lite");
-  }, []);
-
   return (
     <>
       {/* HERO */}
       <section className="oz-hero oz-home-hero" aria-labelledby="hero-heading">
+        <div className="oz-hero__bg" aria-hidden="true" />
         <div className="oz-container">
           <div className="oz-home-hero__grid">
             <div className="oz-home-hero__copy">
-              <Reveal as="h1" id="hero-heading" className="oz-home-hero__title">
+              <h1 id="hero-heading" className="oz-home-hero__title">
                 Ozeonix Infinity builds <span>business software that fits how you work.</span>
-              </Reveal>
+              </h1>
               <Reveal index={1}>
                 <p className="oz-hero__lead">{currentMarket.heroSubtitle}</p>
               </Reveal>

@@ -208,7 +208,8 @@
 
   /* ---- Typography tokens (WordPress-style, responsive) ---- */
   --oz-font-sans:
-    "Mulish", "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    "Mulish", "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
 
   --oz-fs-body: clamp(1rem, 0.965rem + 0.15vw, 1.0625rem);
   --oz-lh-body: clamp(1.58, 1.52 + 0.2vw, 1.7);
@@ -259,7 +260,8 @@
 
   /* Gopalan motion — all interactions use ease-in-out */
   --gw-transition-fast: 0.2s ease-in-out;
-  --gw-transition-interact: background, border, border-radius, box-shadow, transform 0.2s ease-in-out;
+  --gw-transition-interact:
+    background, border, border-radius, box-shadow, transform 0.2s ease-in-out;
   --gw-transition-motion: transform, opacity, width 0.2s ease-in-out;
 
   /* Gopalan radius scale */
@@ -275,10 +277,8 @@
 
   /* Card composite transition using Gopalan tokens */
   --gw-card-transition:
-    transform var(--gw-transition-fast),
-    box-shadow var(--gw-transition-fast),
-    border-color var(--gw-transition-fast),
-    background-color var(--gw-transition-fast);
+    transform var(--gw-transition-fast), box-shadow var(--gw-transition-fast),
+    border-color var(--gw-transition-fast), background-color var(--gw-transition-fast);
 }
 
 /* Base reset */
@@ -444,7 +444,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--brand-orange-500, #f97316);
+  color: var(--brand-orange-hover, #c2410c);
   padding: 6px 14px;
   border: 1px solid var(--brand-orange-200, #fed7aa);
   border-radius: 999px;
@@ -528,11 +528,12 @@ p {
 
 .oz-btn--primary {
   background-color: var(--brand-orange);
-  color: var(--text-inverse);
+  color: var(--text-primary);
   border-color: var(--brand-orange);
 }
 .oz-btn--primary:hover {
   background-color: var(--brand-orange-hover);
+  color: var(--text-inverse);
   border-color: var(--brand-orange-hover);
   box-shadow: var(--shadow-md);
 }
@@ -804,7 +805,7 @@ p {
 .oz-grid-3 > .oz-reveal:nth-child(6),
 .oz-auto-grid > .oz-card:nth-child(6),
 .oz-auto-grid > .oz-reveal:nth-child(6) {
-  --oz-reveal-delay: 0.40s;
+  --oz-reveal-delay: 0.4s;
 }
 .oz-card-stagger > :nth-child(7),
 .oz-grid > .oz-card:nth-child(7),
@@ -1510,7 +1511,7 @@ p {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #ea580c;
+  color: var(--brand-orange-hover);
   text-transform: uppercase;
   margin-bottom: clamp(0.85rem, 2vh, 1.25rem);
 }
@@ -1803,7 +1804,7 @@ p {
   border-radius: 9999px;
   background-color: var(--brand-orange-50, #fff7ed);
   border: 1px solid rgba(234, 88, 12, 0.22);
-  color: var(--brand-orange, #ea580c);
+  color: var(--brand-orange-hover, #c2410c);
   font-size: 0.8rem;
   font-weight: 650;
   letter-spacing: 0.04em;
@@ -1916,7 +1917,7 @@ p {
   min-width: 28px;
   border-radius: 8px;
   background-color: #f1f5f9;
-  color: #64748b;
+  color: var(--text-secondary, #374151);
   font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: -0.01em;
@@ -1931,7 +1932,7 @@ p {
 
 .oz-faq-card[open] .oz-faq-card__index {
   background-color: var(--brand-orange, #ea580c);
-  color: #ffffff;
+  color: var(--text-primary);
   box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
 }
 
@@ -2168,7 +2169,7 @@ p {
   justify-content: center;
   gap: 0.5rem;
   background-color: #25d366;
-  color: #ffffff !important;
+  color: var(--text-primary) !important;
   font-weight: 650;
   font-size: 0.88rem;
   padding: 0.65rem 1.15rem;
@@ -2564,11 +2565,11 @@ fieldset.oz-field {
 .oz-form--clean .oz-form__submit,
 .oz-form--neumorphic .oz-form__submit {
   width: 100%;
-  min-height: 2.375rem;
+  min-height: 44px;
   padding: 0.5rem 1.4rem;
   border-radius: 6px;
   background-color: var(--brand-orange, #ea580c);
-  color: #ffffff;
+  color: var(--text-primary);
   font-weight: 600;
   font-size: 0.875rem;
   display: inline-flex;
@@ -2600,6 +2601,7 @@ fieldset.oz-field {
 .oz-form--clean .oz-form__submit:hover,
 .oz-form--neumorphic .oz-form__submit:hover {
   background-color: var(--brand-orange-hover, #c2410c);
+  color: var(--text-inverse);
   box-shadow: 0 4px 12px 0 rgba(234, 88, 12, 0.35);
   transform: translateY(-1px);
 }
@@ -3627,7 +3629,7 @@ fieldset.oz-field {
   padding: 0.65rem 1.25rem;
   border-radius: 8px;
   background-color: var(--brand-orange, #ea580c);
-  color: #ffffff;
+  color: var(--text-primary);
   font-weight: 650;
   font-size: 0.925rem;
   border: none;
@@ -3642,6 +3644,7 @@ fieldset.oz-field {
 
 .oz-footer__submit-btn:hover {
   background-color: var(--brand-orange-hover, #c2410c);
+  color: var(--text-inverse);
   box-shadow: 0 8px 24px rgba(234, 88, 12, 0.5);
   transform: translateY(-2px) scale(1.02);
 }
@@ -3706,7 +3709,7 @@ fieldset.oz-field {
   color: rgba(255, 255, 255, 0.7);
   font-weight: 500;
   text-decoration: none;
-  min-height: 36px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   transition: color 0.2s ease;
@@ -4029,6 +4032,9 @@ fieldset.oz-field {
 }
 .oz-muted {
   color: var(--oz-muted-foreground);
+}
+.oz-section--dark .oz-muted {
+  color: var(--text-dark-secondary);
 }
 .oz-badge {
   display: inline-block;
@@ -5954,7 +5960,7 @@ summary:focus-visible {
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--brand-orange, #ea580c);
+  color: var(--brand-orange-hover, #c2410c);
   background: var(--brand-orange-50, #fff7ed);
   border: 1px solid color-mix(in oklab, var(--brand-orange, #ea580c) 25%, transparent);
   padding: 0.2rem 0.55rem;
@@ -7248,7 +7254,7 @@ a.oz-btn,
   border-radius: 9999px;
   background: #fff7ed;
   border: 1px solid rgba(249, 115, 22, 0.3);
-  color: #ea580c;
+  color: var(--brand-orange-hover);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -7460,7 +7466,7 @@ a.oz-btn,
   border-radius: var(--gw-radius-sm, 7px);
   background: var(--brand-orange-50, #fff7ed);
   border: 1px solid rgba(249, 115, 22, 0.3);
-  color: var(--brand-orange, #ea580c);
+  color: var(--brand-orange-hover, #c2410c);
   font-size: 0.85rem;
   font-weight: 800;
   margin-bottom: var(--oz-space-3);
@@ -7469,7 +7475,7 @@ a.oz-btn,
 }
 .oz-home-solution:hover .oz-home-solution__number {
   background: var(--brand-orange, #ea580c);
-  color: #ffffff;
+  color: var(--text-primary);
   transform: scale(1.06);
 }
 .oz-home-solution h3 {
@@ -7489,7 +7495,7 @@ a.oz-btn,
 .oz-home-solution__proof strong {
   display: block;
   margin-bottom: 0.35rem;
-  color: var(--brand-orange, #ea580c);
+  color: var(--brand-orange-hover, #c2410c);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -7499,7 +7505,7 @@ a.oz-btn,
   align-items: center;
   gap: 0.45rem;
   min-height: 44px;
-  color: var(--brand-orange, #ea580c);
+  color: var(--brand-orange-hover, #c2410c);
   font-weight: 750;
   font-size: 0.9rem;
   text-decoration: none;
@@ -7681,6 +7687,7 @@ a.oz-btn,
   background: transparent;
   border: 0;
   padding: 0;
+  min-height: 44px;
   font: inherit;
   cursor: pointer;
 }
@@ -7774,7 +7781,7 @@ a.oz-btn,
 }
 
 .oz-cookie-banner__link {
-  color: var(--brand-orange, #ea580c);
+  color: var(--brand-orange-hover, #c2410c);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -7856,4 +7863,3 @@ a.oz-btn,
     width: 100%;
   }
 }
-

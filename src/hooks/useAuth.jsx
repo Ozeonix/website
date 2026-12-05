@@ -8,6 +8,11 @@ export function useAuth() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
+    if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+      setLoading(false);
+      return;
+    }
+
     let active = true;
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
