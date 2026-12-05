@@ -240,12 +240,13 @@ export default function HomePageView() {
     <>
       {/* HERO */}
       <section className="oz-hero oz-home-hero" aria-labelledby="hero-heading">
+        <div className="oz-hero__bg" aria-hidden="true" />
         <div className="oz-container">
           <div className="oz-home-hero__grid">
             <div className="oz-home-hero__copy">
-              <Reveal as="h1" id="hero-heading" className="oz-home-hero__title">
+              <h1 id="hero-heading" className="oz-home-hero__title">
                 Ozeonix Infinity builds <span>business software that fits how you work.</span>
-              </Reveal>
+              </h1>
               <Reveal index={1}>
                 <p className="oz-hero__lead">{currentMarket.heroSubtitle}</p>
               </Reveal>
