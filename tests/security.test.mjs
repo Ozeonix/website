@@ -112,4 +112,58 @@ describe("Security & Middleware Integrity", () => {
       "Footer must include Cookie Settings button wired to openCookieSettings",
     );
   });
+
+  it("supports all 6 cookie consent categories with Customize Consent Preferences UI and ozeonix.com scope", async () => {
+    const {
+      COOKIE_CATEGORIES,
+      CONSENT_DOMAIN,
+      normalizeConsentPayload,
+      ALL_ACCEPTED_CONSENT,
+      ALL_REJECTED_CONSENT,
+    } = await import("../src/lib/consent.ts");
+
+    assert.strictEqual(CONSENT_DOMAIN, "ozeonix.com");
+    assert.deepStrictEqual(
+      COOKIE_CATEGORIES.map((c) => c.key),
+      ["necessary", "functional", "analytics", "performance", "advertisement", "uncategorised"],
+    );
+    assert.strictEqual(COOKIE_CATEGORIES[0].alwaysActive, true);
+
+    const accepted = normalizeConsentPayload(ALL_ACCEPTED_CONSENT);
+    assert.strictEqual(accepted.necessary, true);
+    assert.strictEqual(accepted.functional, true);
+    assert.strictEqual(accepted.analytics, true);
+    assert.strictEqual(accepted.performance, true);
+    assert.strictEqual(accepted.advertisement, true);
+    assert.strictEqual(accepted.uncategorised, true);
+
+    const rejected = normalizeConsentPayload(ALL_REJECTED_CONSENT);
+    assert.strictEqual(rejected.necessary, true);
+    assert.strictEqual(rejected.functional, false);
+    assert.strictEqual(rejected.analytics, false);
+    assert.strictEqual(rejected.performance, false);
+    assert.strictEqual(rejected.advertisement, false);
+    assert.strictEqual(rejected.uncategorised, false);
+
+    const consentComponent = fs.readFileSync(
+      path.join(rootDir, "src", "components", "CookieConsent.jsx"),
+      "utf-8",
+    );
+    for (const label of [
+      "Customize Consent Preferences",
+      "Show less",
+      "Show more",
+      "Always Active",
+      "Reject All",
+      "Save My Preferences",
+      "Accept All",
+    ]) {
+      assert.ok(consentComponent.includes(label), `CookieConsent.jsx must include "${label}"`);
+    }
+    assert.strictEqual(
+      consentComponent.toLowerCase().includes("anydesk"),
+      false,
+      "CookieConsent.jsx must use ozeonix.com and never third-party template domains",
+    );
+  });
 });

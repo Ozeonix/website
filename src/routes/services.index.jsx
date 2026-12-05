@@ -29,7 +29,7 @@ export const Route = createFileRoute("/services/")({
   head: () =>
     buildSeoHead({
       path: "/en/services",
-      title: "Custom Software Development Services | Ozeonix Infinity",
+      title: "Services | Ozeonix Infinity",
       description:
         "Explore custom CRM, ERP, LMS, website, mobile app and cloud development services from Ozeonix Infinity.",
       ogTitle: "Custom Software Development Services | Ozeonix Infinity",

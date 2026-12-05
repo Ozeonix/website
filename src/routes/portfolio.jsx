@@ -21,7 +21,7 @@ export const Route = createFileRoute("/portfolio")({
   head: () =>
     buildSeoHead({
       path: "/portfolio",
-      title: "Portfolio - Our Work | Ozeonix Infinity",
+      title: "Portfolio | Ozeonix Infinity",
       description:
         "Selected work and demo builds by Ozeonix Infinity - ERP systems, CRM platforms, mobile apps, websites and more.",
       ogTitle: "Portfolio - Ozeonix Infinity",

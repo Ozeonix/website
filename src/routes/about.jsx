@@ -14,7 +14,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     buildSeoHead({
       path: "/en/about",
-      title: "About Us - Ozeonix Infinity",
+      title: "About Us | Ozeonix Infinity",
       description:
         "Ozeonix Infinity is a technology studio helping startups, institutions and businesses transform ideas into reliable digital products.",
       ogTitle: "About Us - Ozeonix Infinity",

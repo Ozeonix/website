@@ -34,6 +34,7 @@
 
 ## Icon Usage Rules (Mandatory)
 
+- Always avoid keeping background color, fills, pill wrappers, boxes, or borders around any icon — render icons cleanly on their surface without decorative borders or background containers.
 - Always use icons from the existing `react-icons` library for all UI icons across the project.
 - Never manually design, create, draw, or embed icons using inline SVG, SVG files, custom SVG markup, or hand-coded SVG components.
 - Never use Unicode symbols or emojis as substitutes for professional UI icons.

@@ -23,7 +23,7 @@ export const Route = createFileRoute("/products")({
   head: () =>
     buildSeoHead({
       path: "/products",
-      title: "Products & Software Suites - Ozeonix Infinity",
+      title: "Products & Software Suites | Ozeonix Infinity",
       description:
         "ERP, CRM, LMS, HRMS, POS and AI products built by Ozeonix Infinity - ready-to-tailor platforms for every business type.",
       ogTitle: "Products & Software Suites - Ozeonix Infinity",

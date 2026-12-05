@@ -132,7 +132,7 @@ export const Route = createRootRouteWithContext()({
     ],
     scripts: [
       {
-        children: `(function(){try{var dl=window.dataLayer=window.dataLayer||[];var c=document.cookie.match(/(?:^|;\\s*)${CONSENT_COOKIE_NAME}=([^;]*)/);var p=c&&c[1]?JSON.parse(decodeURIComponent(c[1])):null;var a=p&&p.analytics===true?'granted':'denied';var f=p&&p.preferences===false?'denied':'granted';dl.push(['consent','default',{analytics_storage:a,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:f,security_storage:'granted'}]);}catch(e){}})();`,
+        children: `(function(){try{var dl=window.dataLayer=window.dataLayer||[];var c=document.cookie.match(/(?:^|;\\s*)${CONSENT_COOKIE_NAME}=([^;]*)/);var p=c&&c[1]?JSON.parse(decodeURIComponent(c[1])):null;var a=p&&(p.analytics===true||p.performance===true)?'granted':'denied';var ad=p&&p.advertisement===true?'granted':'denied';var f=p&&(p.functional===true||p.preferences===true)?'granted':'denied';dl.push(['consent','default',{analytics_storage:a,ad_storage:ad,ad_user_data:ad,ad_personalization:ad,functionality_storage:f,personalization_storage:f,security_storage:'granted'}]);}catch(e){}})();`,
       },
       {
         children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,

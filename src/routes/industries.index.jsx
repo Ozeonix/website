@@ -108,7 +108,7 @@ export const Route = createFileRoute("/industries/")({
   head: () =>
     buildSeoHead({
       path: "/industries",
-      title: "Industries We Serve - Ozeonix Infinity",
+      title: "Industries We Serve | Ozeonix Infinity",
       description:
         "We build custom software for e-commerce, education, health, fitness, restaurants, events, fintech and more. Explore the industries we serve.",
       ogTitle: "Industries We Serve - Ozeonix Infinity",

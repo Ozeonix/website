@@ -1,9 +1,8 @@
 import { isCloudinaryUrl, getCloudinaryUrl, buildCloudinarySrcSet } from "../lib/cloudinary.js";
 
 /**
- * ResponsiveImage - serves optimized remote image variants while preserving
- * intrinsic dimensions and a safe fallback for bundled/local assets.
- * Seamlessly integrates with Cloudinary and Unsplash CDNs.
+ * ResponsiveImage - serves optimized remote image variants via automatic format
+ * negotiation (auto=format / f_auto) with intrinsic dimensions.
  */
 export default function ResponsiveImage({
   src,
@@ -20,7 +19,6 @@ export default function ResponsiveImage({
   fetchpriority,
   fetchPriority,
   className = "",
-  pictureClassName = "",
   style,
 }) {
   const safeWidths = [...new Set(widths)]
@@ -29,19 +27,10 @@ export default function ResponsiveImage({
 
   const isCloudinary = cloudinary || isCloudinaryUrl(src);
   const isUnsplash = typeof src === "string" && /^https:\/\/images\.unsplash\.com\//.test(src);
+  const intrinsicStyle =
+    width && height ? { aspectRatio: `${width} / ${height}`, ...style } : style;
 
-  // Cloudinary optimization branch
   if (isCloudinary && src) {
-    const avifSrcSet = buildCloudinarySrcSet(src, safeWidths, {
-      format: "avif",
-      crop,
-      gravity,
-    });
-    const webpSrcSet = buildCloudinarySrcSet(src, safeWidths, {
-      format: "webp",
-      crop,
-      gravity,
-    });
     const fallback = getCloudinaryUrl(src, {
       width: safeWidths[safeWidths.length - 1] || 1200,
       crop,
@@ -51,50 +40,13 @@ export default function ResponsiveImage({
       crop,
       gravity,
     });
-    const intrinsicStyle =
-      width && height ? { aspectRatio: `${width} / ${height}`, ...style } : style;
 
     return (
-      <picture className={pictureClassName}>
-        <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
-        <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
-        <img
-          src={fallback}
-          srcSet={defaultSrcSet}
-          sizes={sizes}
-          alt={alt || ""}
-          width={width}
-          height={height}
-          loading={loading}
-          decoding="async"
-          fetchPriority={fetchPriority ?? fetchpriority}
-          className={className}
-          style={intrinsicStyle}
-        />
-      </picture>
-    );
-  }
-
-  // Unsplash / standard optimization branch
-  const base = typeof src === "string" ? src.split("?")[0] : src;
-  const build = (fm) =>
-    safeWidths.map((w) => `${base}?auto=format&fit=crop&q=70&w=${w}&fm=${fm} ${w}w`).join(", ");
-  const fallback = isUnsplash
-    ? `${base}?auto=format&fit=crop&q=70&w=${safeWidths[safeWidths.length - 1] || 1200}`
-    : src;
-  const responsiveSources = isUnsplash ? build("jpg") : srcSet;
-  const intrinsicStyle =
-    width && height ? { aspectRatio: `${width} / ${height}`, ...style } : style;
-
-  return (
-    <picture className={pictureClassName}>
-      {isUnsplash ? <source type="image/avif" srcSet={build("avif")} sizes={sizes} /> : null}
-      {isUnsplash ? <source type="image/webp" srcSet={build("webp")} sizes={sizes} /> : null}
       <img
         src={fallback}
-        srcSet={responsiveSources}
+        srcSet={defaultSrcSet}
         sizes={sizes}
-        alt={alt}
+        alt={alt || ""}
         width={width}
         height={height}
         loading={loading}
@@ -103,6 +55,30 @@ export default function ResponsiveImage({
         className={className}
         style={intrinsicStyle}
       />
-    </picture>
+    );
+  }
+
+  const base = typeof src === "string" ? src.split("?")[0] : src;
+  const fallback = isUnsplash
+    ? `${base}?auto=format&fit=crop&q=70&w=${safeWidths[safeWidths.length - 1] || 1200}`
+    : src;
+  const responsiveSources = isUnsplash
+    ? safeWidths.map((w) => `${base}?auto=format&fit=crop&q=70&w=${w} ${w}w`).join(", ")
+    : srcSet;
+
+  return (
+    <img
+      src={fallback}
+      srcSet={responsiveSources}
+      sizes={sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority ?? fetchpriority}
+      className={className}
+      style={intrinsicStyle}
+    />
   );
 }

@@ -281,19 +281,16 @@ export default function HeroIllustration() {
 
         {/* Central Laptop Image with continuous smooth vertical floating */}
         <div className="oz-hero-illus__laptop-float">
-          <picture>
-            <source srcSet="/assets/ozeonix-infinity-hero-laptop.webp" type="image/webp" />
-            <img
-              src="/assets/ozeonix-infinity-hero-laptop.png"
-              alt="Ozeonix Infinity central enterprise business software and analytics platform"
-              className="oz-hero-illus__laptop-img"
-              width="906"
-              height="515"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
+          <img
+            src="/assets/ozeonix-infinity-hero-laptop.webp"
+            alt="Ozeonix Infinity central enterprise business software and analytics platform"
+            className="oz-hero-illus__laptop-img"
+            width="906"
+            height="515"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
       </div>
 

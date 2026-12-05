@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, MapPin, Phone, Mail, Check } from "lucide-react";
-import logoAsset from "../assets/ozeonix-infinity-footer-logo.png.asset.json";
 import { useMarket } from "../lib/market/MarketContext";
 import { MARKETS } from "../config/markets.ts";
 import { openCookieSettings } from "../lib/consent";
@@ -90,17 +89,14 @@ export default function Footer() {
               aria-label="Ozeonix Infinity Home"
               className="oz-footer__logo-link"
             >
-              <picture>
-                <source srcSet="/assets/ozeonix-infinity-footer-logo.webp" type="image/webp" />
-                <img
-                  className="oz-brand__logo oz-brand__logo--footer oz-footer__header-logo"
-                  src={logoAsset.url}
-                  alt="Ozeonix Infinity"
-                  width={1664}
-                  height={686}
-                  decoding="async"
-                />
-              </picture>
+              <img
+                className="oz-brand__logo oz-brand__logo--footer oz-footer__header-logo"
+                src="/assets/ozeonix-infinity-footer-logo.webp"
+                alt="Ozeonix Infinity"
+                width={1664}
+                height={686}
+                decoding="async"
+              />
             </Link>
             <Link
               to={homePath}

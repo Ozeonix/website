@@ -33,7 +33,7 @@ export const Route = createFileRoute("/careers")({
   head: () =>
     buildSeoHead({
       path: "/careers",
-      title: "Careers & Open Positions - Ozeonix Infinity",
+      title: "Careers | Ozeonix Infinity",
       description:
         "Explore remote-first software engineering, mobile development, and product design careers at Ozeonix Infinity. Build high-impact digital products with a craft-oriented team.",
       ogTitle: "Careers & Open Positions - Ozeonix Infinity",

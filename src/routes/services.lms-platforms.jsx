@@ -71,7 +71,7 @@ export const Route = createFileRoute("/services/lms-platforms")({
   head: () =>
     buildSeoHead({
       path: "/services/lms-platforms",
-      title: "LMS Development for Schools, Colleges & Teams | Ozeonix Infinity",
+      title: "LMS Platforms | Ozeonix Infinity",
       description:
         "Custom LMS development with digital classrooms, exams, attendance and parent communication. Request a free demo from Ozeonix Infinity.",
       ogTitle: "LMS Development for Schools, Colleges & Teams | Ozeonix Infinity",

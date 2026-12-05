@@ -5,7 +5,7 @@ export const Route = createFileRoute("/terms")({
   head: () =>
     buildSeoHead({
       path: "/terms",
-      title: "Terms & Conditions - Ozeonix Infinity",
+      title: "Terms & Conditions | Ozeonix Infinity",
       description: "Terms and conditions for using Ozeonix Infinity services.",
     }),
   component: Terms,

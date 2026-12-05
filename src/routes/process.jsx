@@ -24,7 +24,7 @@ export const Route = createFileRoute("/process")({
   head: () =>
     buildSeoHead({
       path: "/process",
-      title: "Our Development Process - Ozeonix Infinity",
+      title: "Development Process | Ozeonix Infinity",
       description:
         "A calm, predictable path from discovery to launch and beyond. Eight clear steps - no surprises, no radio silence.",
       ogTitle: "Our Development Process - Ozeonix Infinity",

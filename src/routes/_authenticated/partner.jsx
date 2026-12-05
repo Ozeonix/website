@@ -9,7 +9,7 @@ import { submitPartnerLead } from "@/lib/referrals.functions";
 export const Route = createFileRoute("/_authenticated/partner")({
   head: () => ({
     meta: [
-      { title: "Partner Dashboard - Ozeonix Infinity" },
+      { title: "Partner Dashboard | Ozeonix Infinity" },
       {
         name: "description",
         content: "Track referred clients, referral link and 10% commission earnings.",

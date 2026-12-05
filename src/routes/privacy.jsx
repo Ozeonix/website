@@ -5,7 +5,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     buildSeoHead({
       path: "/privacy",
-      title: "Privacy Policy - Ozeonix Infinity",
+      title: "Privacy Policy | Ozeonix Infinity",
       description: "How Ozeonix Infinity collects, uses and protects your information.",
     }),
   component: Privacy,

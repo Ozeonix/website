@@ -5,7 +5,7 @@ export const Route = createFileRoute("/refund")({
   head: () =>
     buildSeoHead({
       path: "/refund",
-      title: "Refund Policy - Ozeonix Infinity",
+      title: "Refund Policy | Ozeonix Infinity",
       description: "Refund policy for Ozeonix Infinity services.",
     }),
   component: Refund,

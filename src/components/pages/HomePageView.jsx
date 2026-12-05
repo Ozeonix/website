@@ -41,7 +41,6 @@ import {
   Sparkles,
   HelpCircle,
   ChevronDown,
-  MessageSquare,
 } from "lucide-react";
 
 export const PORTFOLIO = [
@@ -374,7 +373,6 @@ export default function HomePageView() {
             {LOCAL_SERVICES.map((s, i) => (
               <Reveal key={s.t} index={i % 2}>
                 <article className="oz-card oz-home-solution">
-                  <span className="oz-home-solution__number">0{i + 1}</span>
                   <h3>{s.t}</h3>
                   <p>{s.d}</p>
                   <p className="oz-home-solution__proof">
@@ -426,7 +424,8 @@ export default function HomePageView() {
                     <p>{p.d}</p>
                     <p
                       style={{
-                        marginTop: 12,
+                        marginTop: "auto",
+                        paddingTop: 12,
                         fontSize: "0.8rem",
                         color: "var(--oz-primary)",
                         fontWeight: 600,
@@ -738,44 +737,6 @@ export default function HomePageView() {
               </Reveal>
             ))}
           </div>
-
-          <Reveal index={1}>
-            <div className="oz-faq-help">
-              <div className="oz-faq-help__left">
-                <div className="oz-faq-help__icon-box" aria-hidden="true">
-                  <MessageSquare size={22} />
-                </div>
-                <div>
-                  <h4 className="oz-faq-help__title">Have a question not listed here?</h4>
-                  <p className="oz-faq-help__desc">
-                    Talk directly with our software engineering leads. Get an honest scope,
-                    timeline, and estimate.
-                  </p>
-                </div>
-              </div>
-              <div className="oz-faq-help__actions">
-                <a
-                  href={`https://wa.me/${currentMarket.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="oz-faq-btn-wa"
-                >
-                  <img
-                    src="/assets/whatsapp-icon.png"
-                    alt=""
-                    aria-hidden="true"
-                    width="18"
-                    height="18"
-                  />
-                  <span>WhatsApp Us</span>
-                </a>
-                <Link to={getLocalizedPath("/contact")} className="oz-faq-btn-contact">
-                  <span>Project Brief</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 

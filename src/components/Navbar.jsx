@@ -13,7 +13,6 @@ import {
   UtensilsCrossed,
   HeartPulse,
 } from "lucide-react";
-import logoAsset from "../assets/ozeonix-infinity-nav-logo.png.asset.json";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 import { useAuth } from "../hooks/useAuth.jsx";
 import { useMarket } from "../lib/market/MarketContext";
@@ -167,18 +166,15 @@ export default function Navbar() {
           onClick={handleLogoClick}
           aria-label="Ozeonix Infinity home"
         >
-          <picture>
-            <source srcSet="/assets/ozeonix-infinity-nav-logo.webp" type="image/webp" />
-            <img
-              className="oz-brand__logo"
-              src={logoAsset.url}
-              alt="Ozeonix Infinity"
-              width={1774}
-              height={887}
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
+          <img
+            className="oz-brand__logo"
+            src="/assets/ozeonix-infinity-nav-logo.webp"
+            alt="Ozeonix Infinity"
+            width={1774}
+            height={887}
+            decoding="async"
+            fetchPriority="high"
+          />
         </Link>
 
         <nav className="oz-navlinks" aria-label="Primary">
@@ -329,18 +325,15 @@ export default function Navbar() {
               onClick={handleLogoClick}
               aria-label="Ozeonix Infinity home"
             >
-              <picture>
-                <source srcSet="/assets/ozeonix-infinity-nav-logo.webp" type="image/webp" />
-                <img
-                  className="oz-brand__logo"
-                  src={logoAsset.url}
-                  alt="Ozeonix Infinity"
-                  width={1774}
-                  height={887}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <img
+                className="oz-brand__logo"
+                src="/assets/ozeonix-infinity-nav-logo.webp"
+                alt="Ozeonix Infinity"
+                width={1774}
+                height={887}
+                loading="lazy"
+                decoding="async"
+              />
             </Link>
             {MENUS.map((m) => {
               const children =

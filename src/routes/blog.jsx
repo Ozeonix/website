@@ -6,7 +6,7 @@ export const Route = createFileRoute("/blog")({
   head: () =>
     buildSeoHead({
       path: "/blog",
-      title: "Blog - Ozeonix Infinity",
+      title: "Blog | Ozeonix Infinity",
       description: "Insights on building modern websites, apps and business software.",
       robots: "noindex, follow",
       includeHreflang: false,

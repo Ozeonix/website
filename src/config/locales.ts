@@ -54,16 +54,16 @@ export const PUBLISHED_LOCALES: Record<PublishedLocaleSlug, LocaleConfig> = {
     keywordsFocus:
       "custom software development studio, international CRM ERP SaaS engineering, Flutter mobile apps",
     seo: {
-      homeTitle: "Custom CRM, ERP, LMS, Web & Mobile Development | Ozeonix Infinity",
+      homeTitle: "Ozeonix Infinity | Custom CRM, ERP, LMS, Web & Mobile Development",
       homeDescription:
         "Ozeonix Infinity is an international software engineering studio building custom CRM, ERP, LMS, websites and Flutter mobile apps for ambitious businesses worldwide.",
-      aboutTitle: "About Ozeonix Infinity | Global Software Engineering Studio",
+      aboutTitle: "About Us | Ozeonix Infinity",
       aboutDescription:
         "Discover how Ozeonix Infinity partners with startups, enterprises and institutions worldwide to design and build reliable custom web, mobile, CRM and ERP systems.",
-      servicesTitle: "Custom Software, CRM, ERP & Mobile App Services | Ozeonix Infinity",
+      servicesTitle: "Services | Ozeonix Infinity",
       servicesDescription:
         "Full-stack custom software engineering in USD for global teams: tailored CRM platforms, modular ERP systems, LMS portals, Flutter mobile apps and AI workflows.",
-      contactTitle: "Contact Ozeonix Infinity | Global Software Consultation",
+      contactTitle: "Contact Us | Ozeonix Infinity",
       contactDescription:
         "Start a custom CRM, ERP, LMS, web or mobile app project with our international engineering desk. Fast scope, clear milestones and USD invoicing.",
     },
@@ -82,17 +82,16 @@ export const PUBLISHED_LOCALES: Record<PublishedLocaleSlug, LocaleConfig> = {
     keywordsFocus:
       "software development company in Nepal, school and college ERP Nepal, eSewa integration, CRM Nepal",
     seo: {
-      homeTitle:
-        "Software Development Company in Nepal | ERP, CRM & Mobile Apps | Ozeonix Infinity",
+      homeTitle: "Ozeonix Infinity Nepal | Software, ERP, CRM & Mobile Apps",
       homeDescription:
         "Custom CRM, school and college ERP, LMS, eSewa-ready web platforms and Flutter mobile apps crafted for Nepalese institutions, startups and growing enterprises.",
-      aboutTitle: "About Ozeonix Infinity Nepal | Technology Studio in Janakpur",
+      aboutTitle: "About Nepal Studio | Ozeonix Infinity",
       aboutDescription:
         "Meet Ozeonix Infinity in Nepal: engineering reliable school ERPs, business CRMs, and web/mobile platforms for Nepalese organizations and worldwide clients.",
-      servicesTitle: "Software Development Services in Nepal (NPR / eSewa) | Ozeonix Infinity",
+      servicesTitle: "Services in Nepal | Ozeonix Infinity",
       servicesDescription:
         "Explore custom websites, school & college ERP systems, eSewa payment integration, CRM platforms and Flutter apps tailored for Nepalese businesses in NPR.",
-      contactTitle: "Contact Ozeonix Infinity Nepal | Janakpur Office & WhatsApp Desk",
+      contactTitle: "Contact Nepal | Ozeonix Infinity",
       contactDescription:
         "Speak with our Nepal engineering team in Janakpur or on WhatsApp (+977 9769294624) for custom ERP, CRM, LMS, web and mobile app projects in NPR.",
     },

@@ -78,7 +78,7 @@ export const Route = createFileRoute("/services/erp-development")({
   head: () =>
     buildSeoHead({
       path: "/services/erp-development",
-      title: "Custom ERP Development | ERP Solutions | Ozeonix Infinity",
+      title: "Custom ERP Development | Ozeonix Infinity",
       description:
         "Ozeonix Infinity builds custom ERP solutions for manufacturing, retail and growing businesses. Streamline operations with a free consultation.",
       ogTitle: "Custom ERP Development | Ozeonix Infinity",

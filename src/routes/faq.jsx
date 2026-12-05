@@ -108,7 +108,7 @@ export const Route = createFileRoute("/faq")({
   head: () =>
     buildSeoHead({
       path: "/faq",
-      title: "FAQ - Frequently Asked Questions | Ozeonix Infinity",
+      title: "FAQ | Ozeonix Infinity",
       description:
         "Answers to common questions about Ozeonix Infinity's web, mobile, CRM, ERP and LMS development services, process and engagement models.",
       ogTitle: "FAQ - Ozeonix Infinity",

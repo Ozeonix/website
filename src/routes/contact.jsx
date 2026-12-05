@@ -14,7 +14,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     buildSeoHead({
       path: "/en/contact",
-      title: "Contact Ozeonix Infinity - Start Your Software Project",
+      title: "Contact Us | Ozeonix Infinity",
       description:
         "Contact Ozeonix Infinity for custom CRM, ERP, LMS, website and mobile app development. Get a free consultation for your next digital product.",
       ogTitle: "Contact Ozeonix Infinity - Start Your Software Project",

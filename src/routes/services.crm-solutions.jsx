@@ -71,7 +71,7 @@ export const Route = createFileRoute("/services/crm-solutions")({
   head: () =>
     buildSeoHead({
       path: "/services/crm-solutions",
-      title: "Custom CRM Development | CRM Solutions | Ozeonix Infinity",
+      title: "Custom CRM Solutions | Ozeonix Infinity",
       description:
         "Custom CRM software for lead management, sales pipelines, invoicing and team follow-ups. Request a free demo from Ozeonix Infinity.",
       ogTitle: "Custom CRM Solutions | Ozeonix Infinity",

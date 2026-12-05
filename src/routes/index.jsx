@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     buildSeoHead({
       path: "/en",
-      title: "Custom CRM, ERP, LMS, Web & Mobile Development | Ozeonix Infinity",
+      title: "Ozeonix Infinity | Custom CRM, ERP, LMS, Web & Mobile Development",
       description:
         "Ozeonix Infinity builds custom CRM, ERP, LMS, websites and mobile apps for ambitious businesses and institutions. Shape Thought. Power Tomorrow.",
       ogTitle: "Ozeonix Infinity | Shape Thought. Power Tomorrow",
