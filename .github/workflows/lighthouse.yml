@@ -120,7 +120,7 @@ jobs:
           IMG_FORMATS_MIN: ${{ steps.thresholds.outputs.IMG_FORMATS_MIN }}
           IMG_SIZING_MIN: ${{ steps.thresholds.outputs.IMG_SIZING_MIN }}
           IMG_SAVINGS_MAX_KB: ${{ steps.thresholds.outputs.IMG_SAVINGS_MAX_KB }}
-        run: bun run perf:ci http://127.0.0.1:8080
+        run: bun run perf:ci http://127.0.0.1:8080/en
 
       # When perf-relax is on, capture fresh baselines instead of comparing.
       - name: Refresh visual baselines (perf-relax)
