@@ -37,5 +37,24 @@ describe("Security & Middleware Integrity", () => {
     const gitignore = fs.readFileSync(gitignorePath, "utf-8");
 
     assert.ok(gitignore.includes(".env"), ".gitignore must ignore .env files");
+
+    const cloudinaryServer = fs.readFileSync(
+      path.join(rootDir, "src", "lib", "cloudinary.server.js"),
+      "utf-8",
+    );
+    assert.strictEqual(
+      cloudinaryServer.includes("223693476611268") ||
+        cloudinaryServer.includes("7a0aGsWiNQFyAcN3uJBNdbHpivU"),
+      false,
+      "cloudinary.server.js must not hardcode fallback API credentials",
+    );
+  });
+
+  it("src/server.ts enforces HTTP security response headers", () => {
+    const serverContent = fs.readFileSync(path.join(rootDir, "src", "server.ts"), "utf-8");
+    assert.ok(serverContent.includes("X-Content-Type-Options"), "Must set X-Content-Type-Options");
+    assert.ok(serverContent.includes("X-Frame-Options"), "Must set X-Frame-Options");
+    assert.ok(serverContent.includes("Referrer-Policy"), "Must set Referrer-Policy");
+    assert.ok(serverContent.includes("Permissions-Policy"), "Must set Permissions-Policy");
   });
 });

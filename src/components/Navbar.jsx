@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { LuMenu, LuX } from "react-icons/lu";
 import {
   ChevronDown,
   ShoppingCart,
@@ -165,15 +166,18 @@ export default function Navbar() {
           onClick={handleLogoClick}
           aria-label="Ozeonix Infinity home"
         >
-          <img
-            className="oz-brand__logo"
-            src={logoAsset.url}
-            alt="Ozeonix Infinity"
-            width={1774}
-            height={887}
-            decoding="async"
-            fetchPriority="high"
-          />
+          <picture>
+            <source srcSet="/assets/ozeonix-infinity-nav-logo.webp" type="image/webp" />
+            <img
+              className="oz-brand__logo"
+              src={logoAsset.url}
+              alt="Ozeonix Infinity"
+              width={1774}
+              height={887}
+              decoding="async"
+              fetchPriority="high"
+            />
+          </picture>
         </Link>
 
         <nav className="oz-navlinks" aria-label="Primary">
@@ -300,24 +304,7 @@ export default function Navbar() {
           aria-haspopup="dialog"
           onClick={() => setOpen((v) => !v)}
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            {open ? (
-              <path d="M6 6l12 12M6 18L18 6" strokeLinecap="round" />
-            ) : (
-              <>
-                <path d="M4 7h16" strokeLinecap="round" />
-                <path d="M4 12h16" strokeLinecap="round" />
-                <path d="M4 17h16" strokeLinecap="round" />
-              </>
-            )}
-          </svg>
+          {open ? <LuX size={20} aria-hidden="true" /> : <LuMenu size={20} aria-hidden="true" />}
         </button>
       </div>
 
@@ -341,15 +328,18 @@ export default function Navbar() {
               onClick={handleLogoClick}
               aria-label="Ozeonix Infinity home"
             >
-              <img
-                className="oz-brand__logo"
-                src={logoAsset.url}
-                alt="Ozeonix Infinity"
-                width={1774}
-                height={887}
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source srcSet="/assets/ozeonix-infinity-nav-logo.webp" type="image/webp" />
+                <img
+                  className="oz-brand__logo"
+                  src={logoAsset.url}
+                  alt="Ozeonix Infinity"
+                  width={1774}
+                  height={887}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </Link>
             {MENUS.map((m) => {
               const children =

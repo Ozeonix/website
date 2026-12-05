@@ -1,18 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildSeoHead } from "../lib/seo";
 
 export const Route = createFileRoute("/refund")({
-  head: () => ({
-    meta: [
-      { title: "Refund Policy - Ozeonix Infinity" },
-      { name: "description", content: "Refund policy for Ozeonix Infinity services." },
-      { property: "og:title", content: "Refund Policy - Ozeonix Infinity" },
-      { property: "og:description", content: "Refund policy for Ozeonix Infinity services." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/refund" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/refund" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/refund",
+      title: "Refund Policy - Ozeonix Infinity",
+      description: "Refund policy for Ozeonix Infinity services.",
+    }),
   component: Refund,
 });
 

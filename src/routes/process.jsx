@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   MessageSquare,
   Map,
@@ -13,26 +14,22 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+const PROCESS_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Process", path: "/process" },
+]);
+
 export const Route = createFileRoute("/process")({
-  head: () => ({
-    meta: [
-      { title: "Our Development Process - Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "A calm, predictable path from discovery to launch and beyond. Eight clear steps - no surprises, no radio silence.",
-      },
-      { property: "og:title", content: "Our Development Process - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content: "Eight steps from idea to live product. Transparent, collaborative, on time.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/process" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/process" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/process",
+      title: "Our Development Process - Ozeonix Infinity",
+      description:
+        "A calm, predictable path from discovery to launch and beyond. Eight clear steps - no surprises, no radio silence.",
+      ogTitle: "Our Development Process - Ozeonix Infinity",
+      ogDescription: "Eight steps from idea to live product. Transparent, collaborative, on time.",
+      jsonLd: [PROCESS_BREADCRUMB],
+    }),
   component: Process,
 });
 

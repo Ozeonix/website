@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import Reveal from "../components/Reveal.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   Briefcase,
   Code,
@@ -22,27 +23,23 @@ import {
   Server,
 } from "lucide-react";
 
+const CAREERS_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Careers", path: "/careers" },
+]);
+
 export const Route = createFileRoute("/careers")({
-  head: () => ({
-    meta: [
-      { title: "Careers & Open Positions - Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "Explore remote-first software engineering, mobile development, and product design careers at Ozeonix Infinity. Build high-impact digital products with a craft-oriented team.",
-      },
-      { property: "og:title", content: "Careers & Open Positions - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content:
-          "Join Ozeonix Infinity. Remote-first flexibility, modern technology stack, high autonomy, and meaningful client products.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/careers" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/careers" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/careers",
+      title: "Careers & Open Positions - Ozeonix Infinity",
+      description:
+        "Explore remote-first software engineering, mobile development, and product design careers at Ozeonix Infinity. Build high-impact digital products with a craft-oriented team.",
+      ogTitle: "Careers & Open Positions - Ozeonix Infinity",
+      ogDescription:
+        "Join Ozeonix Infinity. Remote-first flexibility, modern technology stack, high autonomy, and meaningful client products.",
+      jsonLd: [CAREERS_BREADCRUMB],
+    }),
   component: Careers,
 });
 
@@ -280,15 +277,6 @@ function Careers() {
       applicantLocationRequirements: {
         "@type": "Country",
         name: "Worldwide",
-      },
-      baseSalary: {
-        "@type": "MonetaryAmount",
-        currency: "USD",
-        value: {
-          "@type": "QuantitativeValue",
-          value: "Competitive",
-          unitText: "MONTH",
-        },
       },
     })),
   };

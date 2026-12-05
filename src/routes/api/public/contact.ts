@@ -41,6 +41,7 @@ const bodySchema = z.object({
     .regex(/^[A-Za-z0-9]*$/)
     .optional()
     .or(z.literal("")),
+  website: z.string().max(200).optional(),
 });
 
 // Simple sliding-window per-IP rate limit (per worker instance).
@@ -85,6 +86,11 @@ export const Route = createFileRoute("/api/public/contact")({
           );
         }
         const data = parsed.data;
+
+        // Silently drop automated bot submissions that fill the hidden honeypot field.
+        if (data.website && data.website.trim().length > 0) {
+          return Response.json({ ok: true });
+        }
 
         let submissionId: string;
         let partnerNotification: Promise<void> | null = null;
@@ -176,6 +182,7 @@ export const Route = createFileRoute("/api/public/contact")({
           );
         }
 
+        const adminEmail = process.env["CONTACT_ADMIN_EMAIL"] || "bhola.dev58@gmail.com";
         const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
         const templateData = {
           name: data.name,
@@ -193,7 +200,7 @@ export const Route = createFileRoute("/api/public/contact")({
         };
 
         const sendResults = await Promise.allSettled([
-          sendTemplateEmail("contact-admin-notification", "bhola.dev58@gmail.com", {
+          sendTemplateEmail("contact-admin-notification", adminEmail, {
             templateData,
             idempotencyKey: `contact-admin-${submissionId}`,
             replyTo: data.email,
@@ -201,7 +208,7 @@ export const Route = createFileRoute("/api/public/contact")({
           sendTemplateEmail("contact-confirmation", data.email, {
             templateData,
             idempotencyKey: `contact-confirmation-${submissionId}`,
-            replyTo: "bhola.dev58@gmail.com",
+            replyTo: adminEmail,
           }),
           ...(partnerNotification ? [partnerNotification] : []),
         ]);

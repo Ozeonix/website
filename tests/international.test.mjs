@@ -175,6 +175,12 @@ describe("International SEO & Hreflang Tags", () => {
     assert.equal(xDefault?.href, "https://ozeonix.com/services");
   });
 
+  it("does not emit broken /np/* or /in/* hreflang alternates for non-regional routes", () => {
+    const erpHreflangs = buildHreflangLinks("/services/erp-development");
+    assert.equal(erpHreflangs.length, 2);
+    assert.ok(erpHreflangs.every((h) => h.href === "https://ozeonix.com/services/erp-development"));
+  });
+
   it("generates valid canonical links", () => {
     assert.equal(buildCanonicalLink("/np/services").href, "https://ozeonix.com/np/services");
     assert.equal(buildCanonicalLink("/services").href, "https://ozeonix.com/services");

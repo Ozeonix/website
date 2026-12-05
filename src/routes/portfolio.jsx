@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   ExternalLink,
   ArrowRight,
@@ -10,23 +11,22 @@ import {
   Sparkles,
 } from "lucide-react";
 
+const PORTFOLIO_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Portfolio", path: "/portfolio" },
+]);
+
 export const Route = createFileRoute("/portfolio")({
-  head: () => ({
-    meta: [
-      { title: "Portfolio - Our Work | Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "Selected work and demo builds by Ozeonix Infinity - ERP systems, CRM platforms, mobile apps, websites and more.",
-      },
-      { property: "og:title", content: "Portfolio - Ozeonix Infinity" },
-      { property: "og:description", content: "Selected work and demo builds by Ozeonix Infinity." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/portfolio" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/portfolio" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/portfolio",
+      title: "Portfolio - Our Work | Ozeonix Infinity",
+      description:
+        "Selected work and demo builds by Ozeonix Infinity - ERP systems, CRM platforms, mobile apps, websites and more.",
+      ogTitle: "Portfolio - Ozeonix Infinity",
+      ogDescription: "Selected work and demo builds by Ozeonix Infinity.",
+      jsonLd: [PORTFOLIO_BREADCRUMB],
+    }),
   component: Portfolio,
 });
 

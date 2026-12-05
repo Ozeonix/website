@@ -1,18 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildSeoHead } from "../lib/seo";
 
 export const Route = createFileRoute("/cookies")({
-  head: () => ({
-    meta: [
-      { title: "Cookie Policy - Ozeonix Infinity" },
-      { name: "description", content: "How Ozeonix Infinity uses cookies on this website." },
-      { property: "og:title", content: "Cookie Policy - Ozeonix Infinity" },
-      { property: "og:description", content: "How Ozeonix Infinity uses cookies on this website." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/cookies" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/cookies" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/cookies",
+      title: "Cookie Policy - Ozeonix Infinity",
+      description: "How Ozeonix Infinity uses cookies on this website.",
+    }),
   component: Cookies,
 });
 

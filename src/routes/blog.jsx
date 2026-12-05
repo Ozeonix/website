@@ -1,26 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { buildSeoHead } from "../lib/seo";
 
 export const Route = createFileRoute("/blog")({
-  head: () => ({
-    meta: [
-      { title: "Blog - Ozeonix Infinity" },
-      {
-        name: "description",
-        content: "Insights on building modern websites, apps and business software.",
-      },
-      { property: "og:title", content: "Blog - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content: "Insights on building modern websites, apps and business software.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/blog" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "robots", content: "noindex, follow" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/blog" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/blog",
+      title: "Blog - Ozeonix Infinity",
+      description: "Insights on building modern websites, apps and business software.",
+      robots: "noindex, follow",
+      includeHreflang: false,
+    }),
   component: Blog,
 });
 

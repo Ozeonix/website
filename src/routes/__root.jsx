@@ -113,23 +113,7 @@ export const Route = createRootRouteWithContext()({
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { property: "og:title", content: "Ozeonix Infinity | Shape Thought. Power Tomorrow" },
-      {
-        property: "og:description",
-        content:
-          "Custom CRM, ERP, LMS, website and mobile app development for businesses, schools and growing teams.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "en_NP" },
       { property: "og:site_name", content: "Ozeonix Infinity" },
-      { property: "og:url", content: "https://ozeonix.com/" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Ozeonix Infinity | Shape Thought. Power Tomorrow" },
-      {
-        name: "twitter:description",
-        content:
-          "Custom CRM, ERP, LMS, websites and mobile apps built around the way your team works.",
-      },
     ],
 
     links: [
@@ -139,7 +123,7 @@ export const Route = createRootRouteWithContext()({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Mulish:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Mulish:wght@400;500;600;700;800&display=swap",
       },
     ],
     scripts: [

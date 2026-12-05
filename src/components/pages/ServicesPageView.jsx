@@ -220,7 +220,7 @@ export default function ServicesPageView() {
               <Reveal key={title} index={i % 3}>
                 <article className="oz-svc-feature-card">
                   <div className="oz-svc-media">
-                    <img src={img} alt={imgAlt} loading="lazy" />
+                    <img src={img} alt={imgAlt} width={600} height={400} loading="lazy" decoding="async" />
                   </div>
                   <div className="oz-svc-body">
                     <span className="oz-svc-icon-badge" aria-hidden="true">
@@ -263,7 +263,7 @@ export default function ServicesPageView() {
               <Reveal key={t} index={i % 3}>
                 <article className="oz-specialized-card">
                   <div className="oz-svc-media">
-                    <img src={img} alt={imgAlt} loading="lazy" />
+                    <img src={img} alt={imgAlt} width={600} height={400} loading="lazy" decoding="async" />
                   </div>
                   <div className="oz-specialized-body">
                     <h3>{t}</h3>

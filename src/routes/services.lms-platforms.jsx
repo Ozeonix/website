@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   GraduationCap,
   BookOpen,
@@ -47,7 +49,7 @@ const SERVICE_JSONLD = {
   "@type": "Service",
   name: "LMS Development for Schools, Colleges and Teams",
   provider: {
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     name: "Ozeonix Infinity",
     telephone: "+977-9769294624",
     url: "https://ozeonix.com",
@@ -58,34 +60,24 @@ const SERVICE_JSONLD = {
     "LMS development for schools, colleges and teams, with digital classrooms, exams, attendance and communication tools.",
 };
 
+const BREADCRUMB_JSONLD = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: "LMS Platforms", path: "/services/lms-platforms" },
+]);
+
 export const Route = createFileRoute("/services/lms-platforms")({
-  head: () => ({
-    meta: [
-      { title: "LMS Development for Schools, Colleges & Teams | Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "Custom LMS development with digital classrooms, exams, attendance and parent communication. Request a free demo from Ozeonix Infinity.",
-      },
-      {
-        property: "og:title",
-        content: "LMS Development for Schools, Colleges & Teams | Ozeonix Infinity",
-      },
-      {
-        property: "og:description",
-        content:
-          "LMS platforms with digital content, exams, attendance and communication. Request a free demo.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/services/lms-platforms" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/services/lms-platforms" }],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(SERVICE_JSONLD) },
-      { type: "application/ld+json", children: JSON.stringify(FAQ_JSONLD) },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/services/lms-platforms",
+      title: "LMS Development for Schools, Colleges & Teams | Ozeonix Infinity",
+      description:
+        "Custom LMS development with digital classrooms, exams, attendance and parent communication. Request a free demo from Ozeonix Infinity.",
+      ogTitle: "LMS Development for Schools, Colleges & Teams | Ozeonix Infinity",
+      ogDescription:
+        "LMS platforms with digital content, exams, attendance and communication. Request a free demo.",
+      jsonLd: [SERVICE_JSONLD, FAQ_JSONLD, BREADCRUMB_JSONLD],
+    }),
   component: LmsPlatforms,
 });
 
@@ -149,6 +141,13 @@ function LmsPlatforms() {
       {/* Hero */}
       <section className="oz-open" aria-label="LMS Platform Development">
         <div className="oz-container">
+          <Breadcrumbs
+            items={[
+              { label: "Home", to: "/" },
+              { label: "Services", to: "/services" },
+              { label: "LMS Platforms" },
+            ]}
+          />
           <div className="oz-open__grid">
             <Reveal>
               <div>

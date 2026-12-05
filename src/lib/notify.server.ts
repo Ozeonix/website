@@ -1,7 +1,8 @@
 // Central outbound referral notification helper. Delivery, retry and suppression
 // are handled by Ozeonix's managed email service.
 
-export const ADMIN_NOTIFICATION_EMAIL = "bhola.dev58@gmail.com";
+export const ADMIN_NOTIFICATION_EMAIL =
+  process.env["CONTACT_ADMIN_EMAIL"] || "bhola.dev58@gmail.com";
 
 type LeadPayload = {
   referralId?: string | null;

@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   Factory,
   Warehouse,
@@ -54,7 +56,7 @@ const SERVICE_JSONLD = {
   "@type": "Service",
   name: "Custom ERP Development",
   provider: {
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     name: "Ozeonix Infinity",
     telephone: "+977-9769294624",
     url: "https://ozeonix.com",
@@ -65,34 +67,24 @@ const SERVICE_JSONLD = {
     "Custom ERP development for manufacturing, retail and growing businesses. Streamline inventory, accounting, HR and operations.",
 };
 
+const BREADCRUMB_JSONLD = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: "ERP Development", path: "/services/erp-development" },
+]);
+
 export const Route = createFileRoute("/services/erp-development")({
-  head: () => ({
-    meta: [
-      { title: "Custom ERP Development | ERP Solutions | Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "Ozeonix Infinity builds custom ERP solutions for manufacturing, retail and growing businesses. Streamline operations with a free consultation.",
-      },
-      {
-        property: "og:title",
-        content: "Custom ERP Development | Ozeonix Infinity",
-      },
-      {
-        property: "og:description",
-        content:
-          "Custom ERP development for manufacturing, retail and growing businesses. Streamline inventory, accounting and HR.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/services/erp-development" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/services/erp-development" }],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(SERVICE_JSONLD) },
-      { type: "application/ld+json", children: JSON.stringify(FAQ_JSONLD) },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/services/erp-development",
+      title: "Custom ERP Development | ERP Solutions | Ozeonix Infinity",
+      description:
+        "Ozeonix Infinity builds custom ERP solutions for manufacturing, retail and growing businesses. Streamline operations with a free consultation.",
+      ogTitle: "Custom ERP Development | Ozeonix Infinity",
+      ogDescription:
+        "Custom ERP development for manufacturing, retail and growing businesses. Streamline inventory, accounting and HR.",
+      jsonLd: [SERVICE_JSONLD, FAQ_JSONLD, BREADCRUMB_JSONLD],
+    }),
   component: ErpDevelopment,
 });
 
@@ -256,6 +248,13 @@ function ErpDevelopment() {
       {/* Hero */}
       <section className="oz-open" aria-label="Custom ERP Development">
         <div className="oz-container">
+          <Breadcrumbs
+            items={[
+              { label: "Home", to: "/" },
+              { label: "Services", to: "/services" },
+              { label: "ERP Development" },
+            ]}
+          />
           <div className="oz-open__grid">
             <Reveal>
               <div>

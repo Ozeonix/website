@@ -43,7 +43,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/faq", lastmod: "2026-11-18", changefreq: "monthly", priority: "0.7" },
           { path: "/contact", lastmod: "2026-11-18", changefreq: "monthly", priority: "0.8" },
           { path: "/careers", lastmod: "2026-11-18", changefreq: "weekly", priority: "0.8" },
-          { path: "/blog", lastmod: "2026-11-18", changefreq: "weekly", priority: "0.7" },
 
           // Regional Market - Nepal
           { path: "/np", lastmod: "2026-11-18", changefreq: "weekly", priority: "0.9" },

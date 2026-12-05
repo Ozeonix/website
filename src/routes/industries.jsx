@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   ShoppingCart,
   Truck,
@@ -97,26 +98,22 @@ const INDUSTRY_HIGHLIGHTS = [
   },
 ];
 
+const INDUSTRIES_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Industries", path: "/industries" },
+]);
+
 export const Route = createFileRoute("/industries")({
-  head: () => ({
-    meta: [
-      { title: "Industries We Serve - Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "We build custom software for e-commerce, education, health, fitness, restaurants, events, fintech and more. Explore the industries we serve.",
-      },
-      { property: "og:title", content: "Industries We Serve - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content: "Industries we serve with custom software, CRM and ERP solutions.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/industries" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/industries" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/industries",
+      title: "Industries We Serve - Ozeonix Infinity",
+      description:
+        "We build custom software for e-commerce, education, health, fitness, restaurants, events, fintech and more. Explore the industries we serve.",
+      ogTitle: "Industries We Serve - Ozeonix Infinity",
+      ogDescription: "Industries we serve with custom software, CRM and ERP solutions.",
+      jsonLd: [INDUSTRIES_BREADCRUMB],
+    }),
   component: Industries,
 });
 

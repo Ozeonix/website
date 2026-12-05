@@ -2,40 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
 import { useState } from "react";
 import { ChevronDown, MessageCircle, ArrowRight } from "lucide-react";
-
-const FAQ_JSONLD = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-};
-
-export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ - Frequently Asked Questions | Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "Answers to common questions about Ozeonix Infinity's web, mobile, CRM, ERP and LMS development services, process and pricing.",
-      },
-      { property: "og:title", content: "FAQ - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content: "Answers to common questions about our services, process and technology.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/faq" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/faq" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(FAQ_JSONLD),
-      },
-    ],
-  }),
-  component: FAQ,
-});
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 
 const FAQ_CATEGORIES = [
   {
@@ -118,6 +85,37 @@ const FAQ_CATEGORIES = [
     ],
   },
 ];
+
+const ALL_FAQS = FAQ_CATEGORIES.flatMap((category) => category.faqs);
+
+const FAQ_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ALL_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const BREADCRUMB_JSONLD = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "FAQ", path: "/faq" },
+]);
+
+export const Route = createFileRoute("/faq")({
+  head: () =>
+    buildSeoHead({
+      path: "/faq",
+      title: "FAQ - Frequently Asked Questions | Ozeonix Infinity",
+      description:
+        "Answers to common questions about Ozeonix Infinity's web, mobile, CRM, ERP and LMS development services, process and engagement models.",
+      ogTitle: "FAQ - Ozeonix Infinity",
+      ogDescription: "Answers to common questions about our services, process and technology.",
+      jsonLd: [FAQ_JSONLD, BREADCRUMB_JSONLD],
+    }),
+  component: FAQ,
+});
 
 function FaqItem({ q, a }) {
   const [open, setOpen] = useState(false);

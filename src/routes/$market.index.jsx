@@ -10,6 +10,14 @@ export const Route = createFileRoute("/$market/")({
     return buildMarketHead({
       path: `/${params?.market || "global"}`,
       marketCode,
+      extraLinks: [
+        {
+          rel: "preload",
+          as: "image",
+          type: "image/webp",
+          href: "/assets/ozeonix-infinity-hero-laptop.webp",
+        },
+      ],
     });
   },
   component: HomePageView,

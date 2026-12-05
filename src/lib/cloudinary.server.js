@@ -14,11 +14,15 @@ function ensureCloudinaryConfigured() {
   const cloud_name =
     process.env.CLOUDINARY_CLOUD_NAME ||
     process.env.VITE_CLOUDINARY_CLOUD_NAME ||
-    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ||
-    "ds3gjhrob";
+    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+  const api_key = process.env.CLOUDINARY_API_KEY;
+  const api_secret = process.env.CLOUDINARY_API_SECRET;
 
-  const api_key = process.env.CLOUDINARY_API_KEY || "223693476611268";
-  const api_secret = process.env.CLOUDINARY_API_SECRET || "7a0aGsWiNQFyAcN3uJBNdbHpivU";
+  if (!cloud_name || !api_key || !api_secret) {
+    throw new Error(
+      "Cloudinary server credentials are not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in environment variables.",
+    );
+  }
 
   cloudinary.config({
     cloud_name,

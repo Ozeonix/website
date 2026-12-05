@@ -4,6 +4,8 @@ Disallow: /admin
 Disallow: /partner
 Disallow: /auth
 Disallow: /payment/
+Disallow: /api/
+Disallow: /email/
 Disallow: /design-tokens
 Disallow: /reveal-preview
 
@@ -14,6 +16,8 @@ Disallow: /admin
 Disallow: /partner
 Disallow: /auth
 Disallow: /payment/
+Disallow: /api/
+Disallow: /email/
 
 User-agent: ClaudeBot
 Allow: /
@@ -21,6 +25,8 @@ Disallow: /admin
 Disallow: /partner
 Disallow: /auth
 Disallow: /payment/
+Disallow: /api/
+Disallow: /email/
 
 User-agent: PerplexityBot
 Allow: /
@@ -28,6 +34,8 @@ Disallow: /admin
 Disallow: /partner
 Disallow: /auth
 Disallow: /payment/
+Disallow: /api/
+Disallow: /email/
 
 User-agent: Google-Extended
 Allow: /
@@ -41,5 +49,7 @@ Disallow: /admin
 Disallow: /partner
 Disallow: /auth
 Disallow: /payment/
+Disallow: /api/
+Disallow: /email/
 
 Sitemap: https://ozeonix.com/sitemap.xml

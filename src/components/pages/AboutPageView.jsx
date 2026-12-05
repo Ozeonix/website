@@ -152,6 +152,7 @@ export default function AboutPageView() {
                   width={800}
                   height={600}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </Reveal>
@@ -171,6 +172,7 @@ export default function AboutPageView() {
                   width={800}
                   height={600}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </Reveal>

@@ -1,21 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildSeoHead } from "../lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms & Conditions - Ozeonix Infinity" },
-      { name: "description", content: "Terms and conditions for using Ozeonix Infinity services." },
-      { property: "og:title", content: "Terms & Conditions - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content: "Terms and conditions for using Ozeonix Infinity services.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/terms" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/terms" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/terms",
+      title: "Terms & Conditions - Ozeonix Infinity",
+      description: "Terms and conditions for using Ozeonix Infinity services.",
+    }),
   component: Terms,
 });
 

@@ -151,12 +151,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ozeonix.com/blog</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://ozeonix.com/industries/e-commerce</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>

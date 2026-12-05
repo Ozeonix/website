@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   GraduationCap,
   Building2,
@@ -12,26 +13,22 @@ import {
   Zap,
 } from "lucide-react";
 
+const PRODUCTS_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Products", path: "/products" },
+]);
+
 export const Route = createFileRoute("/products")({
-  head: () => ({
-    meta: [
-      { title: "Products & Software Suites - Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "ERP, CRM, LMS, HRMS, POS and AI products built by Ozeonix Infinity - ready-to-tailor platforms for every business type.",
-      },
-      { property: "og:title", content: "Products & Software Suites - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content: "ERP, CRM, HRMS, POS and AI products built by Ozeonix Infinity.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/products" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/products" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/products",
+      title: "Products & Software Suites - Ozeonix Infinity",
+      description:
+        "ERP, CRM, LMS, HRMS, POS and AI products built by Ozeonix Infinity - ready-to-tailor platforms for every business type.",
+      ogTitle: "Products & Software Suites - Ozeonix Infinity",
+      ogDescription: "ERP, CRM, HRMS, POS and AI products built by Ozeonix Infinity.",
+      jsonLd: [PRODUCTS_BREADCRUMB],
+    }),
   component: Products,
 });
 

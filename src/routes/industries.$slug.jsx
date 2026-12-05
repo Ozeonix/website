@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import Breadcrumbs from "../components/Breadcrumbs.jsx";
 import { INDUSTRY_ITEMS } from "../components/Navbar.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 
 const DETAILS = {
@@ -223,24 +225,33 @@ export const Route = createFileRoute("/industries/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const { item, detail } = loaderData;
-    return {
-      meta: [
-        { title: `${item.label} Software Solutions | Ozeonix Infinity` },
-        {
-          name: "description",
-          content: `${detail.tagline} - ${detail.lead.slice(0, 140)}`,
-        },
-        { property: "og:title", content: `${item.label} Software Solutions | Ozeonix Infinity` },
-        { property: "og:description", content: detail.tagline },
-        { property: "og:type", content: "website" },
-        {
-          property: "og:url",
-          content: `https://ozeonix.com/industries/${item.slug}`,
-        },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: `https://ozeonix.com/industries/${item.slug}` }],
+    const breadcrumb = buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Industries", path: "/industries" },
+      { name: item.label, path: `/industries/${item.slug}` },
+    ]);
+    const serviceJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${item.label} Software Solutions`,
+      provider: {
+        "@type": "Organization",
+        name: "Ozeonix Infinity",
+        url: "https://ozeonix.com",
+      },
+      areaServed: "Worldwide",
+      serviceType: `${item.label} Software Development`,
+      description: detail.lead,
     };
+    return buildSeoHead({
+      path: `/industries/${item.slug}`,
+      title: `${item.label} Software Solutions | Ozeonix Infinity`,
+      description: `${detail.tagline} - ${detail.lead.slice(0, 140)}`,
+      ogTitle: `${item.label} Software Solutions | Ozeonix Infinity`,
+      ogDescription: detail.tagline,
+      ogImage: detail.heroImg,
+      jsonLd: [serviceJsonLd, breadcrumb],
+    });
   },
   notFoundComponent: IndustryNotFound,
   errorComponent: ({ error, reset }) => (
@@ -278,6 +289,13 @@ function IndustryDetail() {
       {/* Hero */}
       <section className="oz-open" aria-label={`${item.label} solutions`}>
         <div className="oz-container">
+          <Breadcrumbs
+            items={[
+              { label: "Home", to: "/" },
+              { label: "Industries", to: "/industries" },
+              { label: item.label },
+            ]}
+          />
           <div className="oz-open__grid">
             <Reveal>
               <div>

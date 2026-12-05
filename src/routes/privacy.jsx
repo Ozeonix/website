@@ -1,24 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildSeoHead } from "../lib/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy - Ozeonix Infinity" },
-      {
-        name: "description",
-        content: "How Ozeonix Infinity collects, uses and protects your information.",
-      },
-      { property: "og:title", content: "Privacy Policy - Ozeonix Infinity" },
-      {
-        property: "og:description",
-        content: "How Ozeonix Infinity collects, uses and protects your information.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/privacy" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/privacy" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/privacy",
+      title: "Privacy Policy - Ozeonix Infinity",
+      description: "How Ozeonix Infinity collects, uses and protects your information.",
+    }),
   component: Privacy,
 });
 

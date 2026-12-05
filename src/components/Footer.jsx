@@ -94,14 +94,17 @@ export default function Footer() {
               aria-label="Ozeonix Infinity Home"
               className="oz-footer__logo-link"
             >
-              <img
-                className="oz-brand__logo oz-brand__logo--footer oz-footer__header-logo"
-                src={logoAsset.url}
-                alt="Ozeonix Infinity"
-                width={1774}
-                height={887}
-                decoding="async"
-              />
+              <picture>
+                <source srcSet="/assets/ozeonix-infinity-footer-logo.webp" type="image/webp" />
+                <img
+                  className="oz-brand__logo oz-brand__logo--footer oz-footer__header-logo"
+                  src={logoAsset.url}
+                  alt="Ozeonix Infinity"
+                  width={1664}
+                  height={686}
+                  decoding="async"
+                />
+              </picture>
             </Link>
             <Link
               to={homePath}

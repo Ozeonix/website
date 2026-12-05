@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
+import Breadcrumbs from "../components/Breadcrumbs.jsx";
+import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   Users,
   Phone,
@@ -47,7 +49,7 @@ const SERVICE_JSONLD = {
   "@type": "Service",
   name: "Custom CRM Solutions",
   provider: {
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     name: "Ozeonix Infinity",
     telephone: "+977-9769294624",
     url: "https://ozeonix.com",
@@ -58,34 +60,24 @@ const SERVICE_JSONLD = {
     "Custom CRM development with lead management, sales pipelines, invoicing and WhatsApp integration for growing teams.",
 };
 
+const BREADCRUMB_JSONLD = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: "CRM Solutions", path: "/services/crm-solutions" },
+]);
+
 export const Route = createFileRoute("/services/crm-solutions")({
-  head: () => ({
-    meta: [
-      { title: "Custom CRM Development | CRM Solutions | Ozeonix Infinity" },
-      {
-        name: "description",
-        content:
-          "Custom CRM software for lead management, sales pipelines, invoicing and team follow-ups. Request a free demo from Ozeonix Infinity.",
-      },
-      {
-        property: "og:title",
-        content: "Custom CRM Solutions | Ozeonix Infinity",
-      },
-      {
-        property: "og:description",
-        content:
-          "Custom CRM software with lead management, sales pipelines and WhatsApp integration. Request a free demo.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ozeonix.com/services/crm-solutions" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://ozeonix.com/services/crm-solutions" }],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(SERVICE_JSONLD) },
-      { type: "application/ld+json", children: JSON.stringify(FAQ_JSONLD) },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      path: "/services/crm-solutions",
+      title: "Custom CRM Development | CRM Solutions | Ozeonix Infinity",
+      description:
+        "Custom CRM software for lead management, sales pipelines, invoicing and team follow-ups. Request a free demo from Ozeonix Infinity.",
+      ogTitle: "Custom CRM Solutions | Ozeonix Infinity",
+      ogDescription:
+        "Custom CRM software with lead management, sales pipelines and WhatsApp integration. Request a free demo.",
+      jsonLd: [SERVICE_JSONLD, FAQ_JSONLD, BREADCRUMB_JSONLD],
+    }),
   component: CrmSolutions,
 });
 
@@ -149,6 +141,13 @@ function CrmSolutions() {
       {/* Hero */}
       <section className="oz-open" aria-label="Custom CRM Solutions">
         <div className="oz-container">
+          <Breadcrumbs
+            items={[
+              { label: "Home", to: "/" },
+              { label: "Services", to: "/services" },
+              { label: "CRM Solutions" },
+            ]}
+          />
           <div className="oz-open__grid">
             <Reveal>
               <div>

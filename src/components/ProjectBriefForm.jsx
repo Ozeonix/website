@@ -57,6 +57,7 @@ export default function ProjectBriefForm({ formLocation = "contact_page", headin
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...result.data,
+          website: String(new FormData(form).get("website") || ""),
           market: marketCode,
           referral_code: getReferralCode(),
         }),
@@ -336,6 +337,11 @@ export default function ProjectBriefForm({ formLocation = "contact_page", headin
         />
         {errorFor("message")}
       </fieldset>
+
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor={`${prefix}-website`}>Website</label>
+        <input id={`${prefix}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       {Object.keys(errors).some((field) => errors[field]) && (
         <div className="oz-field oz-field--full oz-form__error-summary" role="alert">
