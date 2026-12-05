@@ -41,7 +41,7 @@ export default function ContactPageView() {
               )}
               <span>
                 Replies{" "}
-                <strong style={{ color: "var(--brand-orange, #ea580c)" }}>
+                <strong style={{ color: "var(--brand-orange-deep, #9a3412)" }}>
                   within one business day
                 </strong>
               </span>
@@ -69,7 +69,7 @@ export default function ContactPageView() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="oz-btn oz-btn--primary"
-                    aria-label={`Message us on WhatsApp at ${currentMarket.whatsappDisplay}`}
+                    aria-label={`Message on WhatsApp at ${currentMarket.whatsappDisplay}`}
                   >
                     <LuMessageCircle size={18} aria-hidden="true" style={{ marginRight: 6 }} />
                     Message on WhatsApp
@@ -123,17 +123,11 @@ export default function ContactPageView() {
                 </h3>
                 <div className="oz-contact-hours">
                   <div className="oz-contact-hours-item">
-                    <LuClock
-                      size={16}
-                      aria-hidden="true"
-                    />
+                    <LuClock size={16} aria-hidden="true" />
                     <span>Active Timezone: {currentMarket.timezone}</span>
                   </div>
                   <div className="oz-contact-hours-item">
-                    <LuClock
-                      size={16}
-                      aria-hidden="true"
-                    />
+                    <LuClock size={16} aria-hidden="true" />
                     <span>Direct engineering consultation 7 days a week</span>
                   </div>
                 </div>

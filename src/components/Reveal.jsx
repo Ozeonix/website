@@ -45,9 +45,9 @@ export default function Reveal({
       return;
     }
 
-    // Elements already scrolled above the viewport reveal right away.
+    // Keep initially visible content from delaying paint; only offscreen elements need observation.
     const rect = el.getBoundingClientRect();
-    if (rect.bottom < 0) {
+    if (rect.bottom < 0 || rect.top < window.innerHeight) {
       setVisible(true);
       return;
     }

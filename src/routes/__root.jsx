@@ -189,6 +189,16 @@ function RootComponent() {
   useEffect(() => {
     applyRevealConfig();
     captureReferralCode();
+
+    const root = document.documentElement;
+    const connection =
+      navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = connection?.saveData === true;
+    const slowNetwork =
+      connection?.effectiveType && /^(slow-2g|2g|3g)$/.test(connection.effectiveType);
+    const lowMemory = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
+    if (saveData || slowNetwork || lowMemory) root.classList.add("oz-lite");
+    return () => root.classList.remove("oz-lite");
   }, []);
   return (
     <QueryClientProvider client={queryClient}>

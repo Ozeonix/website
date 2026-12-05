@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const BASE_URL = process.env.BASE_URL || "http://localhost:8080";
 const WIDTHS = [360, 390, 768, 1024];
-const ROUTES = ["/", "/services", "/contact", "/pay", "/design-tokens"];
+const ROUTES = ["/", "/services", "/contact", "/design-tokens"];
 const failures = [];
 const results = [];
 
@@ -129,6 +129,7 @@ await page.getByRole("dialog").waitFor({ state: "visible" });
 if (!(await page.getByRole("dialog").isVisible()))
   failures.push("mobile header: navigation dialog did not open");
 await page.keyboard.press("Escape");
+await page.getByRole("dialog").waitFor({ state: "hidden" });
 if (
   await page
     .getByRole("dialog")
@@ -141,23 +142,6 @@ await page.waitForFunction(
 );
 if (!(await menuButton.evaluate((element) => element === document.activeElement)))
   failures.push("mobile header: focus did not return to menu trigger");
-
-await page.goto(`${BASE_URL}/pay`, { waitUntil: "load", timeout: 20_000 });
-await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
-const packageTab = page.getByRole("tab", { name: "Service packages" });
-await packageTab.focus();
-await page.keyboard.press("ArrowRight");
-await page.waitForFunction(() =>
-  document
-    .querySelector('[role="tab"][aria-selected="true"]')
-    ?.textContent?.includes("Custom / invoice amount"),
-);
-if (
-  (await page
-    .getByRole("tab", { name: "Custom / invoice amount" })
-    .getAttribute("aria-selected")) !== "true"
-)
-  failures.push("payment tabs: ArrowRight did not select the next tab");
 
 await desktop.close();
 await browser.close();

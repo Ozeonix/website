@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "@tanstack/react-router";
 import Reveal from "../Reveal.jsx";
 import ResponsiveImage from "../ResponsiveImage.jsx";
@@ -235,18 +235,6 @@ export const QUICK_LINKS = [
 
 export default function HomePageView() {
   const { currentMarket, getLocalizedPath } = useMarket();
-
-  // Slow-device / data-saver graceful fallback: mark <html> so animations pause.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const root = document.documentElement;
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const saveData = conn?.saveData === true;
-    const slowNet = conn?.effectiveType && /^(slow-2g|2g|3g)$/.test(conn.effectiveType);
-    const lowMem = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
-    if (saveData || slowNet || lowMem) root.classList.add("oz-lite");
-    return () => root.classList.remove("oz-lite");
-  }, []);
 
   return (
     <>

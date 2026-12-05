@@ -62,6 +62,20 @@ describe("Security & Middleware Integrity", () => {
     );
   });
 
+  it("keeps public-page auth optional when Supabase browser config is unavailable", () => {
+    const authHook = fs.readFileSync(path.join(rootDir, "src", "hooks", "useAuth.jsx"), "utf-8");
+    const configGuard = authHook.indexOf("import.meta.env.VITE_SUPABASE_URL");
+    const loadingReset = authHook.indexOf("setLoading(false)", configGuard);
+    const supabaseAccess = authHook.indexOf("supabase.auth.onAuthStateChange");
+
+    assert.ok(configGuard !== -1, "Must check for Supabase browser configuration");
+    assert.ok(loadingReset > configGuard, "Must finish loading when auth is not configured");
+    assert.ok(
+      supabaseAccess > loadingReset,
+      "Must not access Supabase auth until browser configuration is available",
+    );
+  });
+
   it("bounded L1 LRU cache enforces entry and size limits and rate limiting", async () => {
     const { l1Get, l1Set, checkRateLimit, getCacheStats, clearL1Cache } =
       await import("../src/lib/cache.server.ts");
