@@ -25,6 +25,7 @@ export interface MarketConfig {
   whatsappDisplay: string;
   email: string;
   address: string | null;
+  subBranchAddress?: string | null;
   paymentGateway: "esewa" | "razorpay" | null;
   heroTagline: string;
   heroSubtitle: string;
@@ -50,6 +51,7 @@ export const MARKETS: Record<MarketCode, MarketConfig> = {
     whatsappDisplay: "+977 9769294624",
     email: "contact@ozeonix.com",
     address: "Opposite Gyankoop School, 13 Ward, Janakpur, Madhesh Province 45600, Nepal",
+    subBranchAddress: "Bhairahawa, Rupandehi, Nepal 32900 (Opening Soon)",
     paymentGateway: "esewa",
     heroTagline: "Powering Nepalese Startups, Colleges, and Growing Enterprises",
     heroSubtitle:
@@ -130,6 +132,7 @@ export const MARKETS: Record<MarketCode, MarketConfig> = {
     whatsappDisplay: "+977 9769294624",
     email: "contact@ozeonix.com",
     address: null,
+    subBranchAddress: null,
     paymentGateway: "razorpay",
     heroTagline: "Engineering Scalable Software Solutions for Indian Startups & SMEs",
     heroSubtitle:
@@ -210,6 +213,7 @@ export const MARKETS: Record<MarketCode, MarketConfig> = {
     whatsappDisplay: "+977 9769294624",
     email: "contact@ozeonix.com",
     address: null,
+    subBranchAddress: null,
     paymentGateway: null,
     heroTagline: "World-Class Software Engineering for Ambitious Global Brands",
     heroSubtitle:

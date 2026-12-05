@@ -3,6 +3,7 @@ import { FaLinkedinIn, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { LuPhone, LuMail, LuMapPin, LuClock, LuMessageCircle } from "react-icons/lu";
 import Reveal from "../Reveal.jsx";
 import ProjectBriefForm from "../ProjectBriefForm.jsx";
+import { MARKETS } from "../../config/markets.ts";
 import { useMarket } from "../../lib/market/MarketContext";
 
 export default function ContactPageView() {
@@ -32,6 +33,11 @@ export default function ContactPageView() {
               {currentMarket.address && (
                 <span>
                   Office <strong>{currentMarket.address}</strong>
+                </span>
+              )}
+              {currentMarket.subBranchAddress && (
+                <span>
+                  Sub Branch <strong>{currentMarket.subBranchAddress}</strong>
                 </span>
               )}
               {!currentMarket.address && (
@@ -95,6 +101,28 @@ export default function ContactPageView() {
                 </div>
 
                 <hr className="oz-divider" />
+
+                <h3 style={{ fontSize: "1.1rem", marginBottom: 12, fontWeight: 700 }}>
+                  Office Locations
+                </h3>
+                <div className="oz-contact-hours" style={{ marginBottom: 18 }}>
+                  {MARKETS.NP.address && (
+                    <div className="oz-contact-hours-item">
+                      <LuMapPin size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+                      <span>
+                        <strong>Head Office:</strong> {MARKETS.NP.address}
+                      </span>
+                    </div>
+                  )}
+                  {MARKETS.NP.subBranchAddress && (
+                    <div className="oz-contact-hours-item">
+                      <LuMapPin size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+                      <span>
+                        <strong>Sub Branch:</strong> {MARKETS.NP.subBranchAddress}
+                      </span>
+                    </div>
+                  )}
+                </div>
 
                 <h3 style={{ fontSize: "1.1rem", marginBottom: 12, fontWeight: 700 }}>
                   Working Hours &amp; Response Times

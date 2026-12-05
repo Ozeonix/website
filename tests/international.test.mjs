@@ -37,11 +37,18 @@ describe("International Multi-Market Configuration & Integrity", () => {
   });
 
   it("strictly enforces truthful contact information per market", () => {
-    // Nepal: verified phone and physical address in Janakpur
+    // Nepal: verified phone and physical addresses in Janakpur & upcoming Bhairahawa sub-branch
     assert.equal(MARKETS.NP.phone, "+977-9769294624");
     assert.ok(
       MARKETS.NP.address && MARKETS.NP.address.includes("Janakpur"),
       "Nepal address must be verified Janakpur location",
+    );
+    assert.ok(
+      MARKETS.NP.subBranchAddress &&
+        MARKETS.NP.subBranchAddress.includes("Bhairahawa") &&
+        MARKETS.NP.subBranchAddress.includes("32900") &&
+        MARKETS.NP.subBranchAddress.includes("Opening Soon"),
+      "Nepal market must include Bhairahawa, Rupandehi, Nepal 32900 (Opening Soon) sub-branch",
     );
 
     // India: truthful null values for unverified physical phone & address

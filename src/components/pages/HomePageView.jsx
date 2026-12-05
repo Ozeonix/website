@@ -925,6 +925,15 @@ export default function HomePageView() {
                       label: "Presence",
                       value: currentMarket.address || "Worldwide Engineering & Client Support",
                     },
+                    ...(currentMarket.subBranchAddress
+                      ? [
+                          {
+                            Icon: MapPin,
+                            label: "Sub Branch",
+                            value: currentMarket.subBranchAddress,
+                          },
+                        ]
+                      : []),
                     { Icon: Clock, label: "Response", value: "Usually within one business day" },
                   ].map(({ Icon, label, value, href }) => {
                     const body = (

@@ -321,12 +321,24 @@ export default function Footer() {
             </h4>
             <address className="oz-footer__contact-items">
               {currentMarket.address ? (
-                <div className="oz-footer__contact-row oz-footer__contact-row--address">
-                  <span className="oz-footer__contact-icon">
-                    <MapPin size={16} aria-hidden="true" />
-                  </span>
-                  <span className="oz-footer__contact-text">{currentMarket.address}</span>
-                </div>
+                <>
+                  <div className="oz-footer__contact-row oz-footer__contact-row--address">
+                    <span className="oz-footer__contact-icon">
+                      <MapPin size={16} aria-hidden="true" />
+                    </span>
+                    <span className="oz-footer__contact-text">{currentMarket.address}</span>
+                  </div>
+                  {currentMarket.subBranchAddress && (
+                    <div className="oz-footer__contact-row oz-footer__contact-row--address">
+                      <span className="oz-footer__contact-icon">
+                        <MapPin size={16} aria-hidden="true" />
+                      </span>
+                      <span className="oz-footer__contact-text">
+                        Sub Branch: {currentMarket.subBranchAddress}
+                      </span>
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="oz-footer__contact-row oz-footer__contact-row--address">
                   <span className="oz-footer__contact-icon">

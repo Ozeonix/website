@@ -450,4 +450,3 @@ export function resolveSocialMetadata({
     twitterCard: SITE_SOCIAL_DEFAULTS.twitterCard,
   };
 }
-
