@@ -877,10 +877,9 @@ p {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(0.35rem, 0.75vw, 0.65rem);
-  min-height: 3rem;
-  padding-top: 0.15rem;
-  padding-bottom: 0.15rem;
+  gap: clamp(1rem, 2vw, 2rem);
+  min-height: var(--oz-nav-height, 3.5rem);
+  padding-block: 0.35rem;
 }
 .oz-brand {
   display: inline-flex;
@@ -967,7 +966,7 @@ p {
   display: none;
   min-width: 0;
   justify-content: flex-end;
-  gap: clamp(0.15rem, 0.3vw, 0.35rem);
+  gap: clamp(0.35rem, 0.7vw, 0.75rem);
   align-items: center;
 }
 .oz-navlinks > a,
@@ -975,14 +974,15 @@ p {
   position: relative;
   color: #111827;
   font-weight: 500;
-  font-size: clamp(0.76rem, 0.72vw, 0.84rem);
+  font-size: clamp(0.875rem, 0.92vw, 0.95rem);
   letter-spacing: -0.01em;
-  min-height: 30px;
-  padding: 4px 7px;
-  border-radius: 5px;
+  line-height: 1.25;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 5px;
+  white-space: nowrap;
   border-bottom: 2px solid transparent;
   background: transparent;
   cursor: pointer;
@@ -1052,21 +1052,24 @@ p {
 .oz-nav__mobile.open {
   display: block;
 }
-.oz-nav__mobile a {
-  display: block;
-  padding: 10px var(--oz-space-5);
+.oz-nav__mobile a:not(.oz-brand):not(.oz-nav__mgroup-item):not(.oz-nav__mobile-cta) {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
   color: var(--oz-primary);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.95rem;
   border-radius: 8px;
 }
-.oz-nav__mobile a:hover {
-  background: var(--oz-secondary);
+.oz-nav__mobile a:not(.oz-brand):not(.oz-nav__mgroup-item):not(.oz-nav__mobile-cta):hover {
+  color: var(--brand-orange, #ea580c);
+  background: var(--brand-orange-50, #fff7ed);
 }
 .oz-nav__mbrand.oz-brand {
   display: inline-flex;
   align-items: center;
-  padding: 4px 0 12px;
-  margin-bottom: 8px;
+  padding: 4px 0 14px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--oz-border);
   width: 100%;
   max-width: 100%;
@@ -3177,7 +3180,8 @@ fieldset.oz-field {
   grid-template-columns: 1fr;
   justify-items: stretch;
   gap: clamp(1.25rem, 2.5vw, 2rem);
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding-bottom: 0;
+  margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
   text-align: left;
 }
 
@@ -3656,8 +3660,8 @@ fieldset.oz-field {
 }
 
 .oz-footer__bottom {
-  padding-top: 1.25rem;
-  margin-top: 1.25rem;
+  padding-top: 1rem;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -3864,7 +3868,7 @@ fieldset.oz-field {
 }
 .oz-nav__mobile-cta {
   width: 100%;
-  margin-top: 0.5rem;
+  margin-top: 14px;
 }
 
 .oz-lang {
@@ -4098,18 +4102,18 @@ h6 {
 }
 .oz-dropdown {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 50%;
   transform: translate(-50%, 6px);
-  width: clamp(16.5rem, 20vw, 18.5rem);
-  max-width: min(18.5rem, calc(100vw - 2rem));
+  width: clamp(17rem, 21vw, 19rem);
+  max-width: min(19rem, calc(100vw - 2rem));
   background: #ffffff;
   border: 1px solid var(--oz-border, #e5e7eb);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow:
     0 12px 28px -6px rgba(17, 24, 39, 0.1),
     0 2px 8px -1px rgba(17, 24, 39, 0.04);
-  padding: 6px;
+  padding: 8px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -4122,10 +4126,10 @@ h6 {
 .oz-dropdown::after {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -12px;
   left: 0;
   right: 0;
-  height: 12px;
+  height: 14px;
 }
 .oz-navitem.is-open .oz-dropdown {
   opacity: 1;
@@ -4134,21 +4138,22 @@ h6 {
   transform: translate(-50%, 0);
 }
 .oz-dropdown--wide {
-  width: min(39rem, calc(100vw - 2rem));
-  max-width: min(39rem, calc(100vw - 2rem));
+  width: min(41rem, calc(100vw - 2rem));
+  max-width: min(41rem, calc(100vw - 2rem));
+  padding: 10px;
 }
 .oz-dropdown__inner {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
 .oz-dropdown--wide .oz-dropdown__inner {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  gap: 6px;
 }
 .oz-dropdown__item {
   display: block;
-  padding: 7px 10px;
-  border-radius: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
@@ -4160,7 +4165,7 @@ h6 {
 .oz-dropdown__content {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 3px;
   min-width: 0;
 }
 .oz-dropdown__title {
@@ -4190,30 +4195,34 @@ h6 {
   width: 100%;
   justify-content: space-between;
   align-items: center;
-  padding: 10px var(--oz-space-5);
+  padding: 12px 14px;
   color: var(--oz-primary);
   font-weight: 600;
   font-family: inherit;
   font-size: 0.95rem;
+  border-radius: 8px;
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: color 0.18s ease;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
 }
 .oz-nav__mgroup-trigger:hover,
 .oz-nav__mgroup-trigger[aria-expanded="true"] {
   color: var(--brand-orange, #ea580c);
+  background: var(--brand-orange-50, #fff7ed);
 }
 .oz-nav__mgroup-list {
-  padding: 2px var(--oz-space-4) 8px;
+  padding: 4px 8px 12px 12px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 .oz-nav__mgroup-item {
   display: block !important;
-  padding: 7px 10px !important;
-  border-radius: 6px !important;
+  padding: 9px 12px !important;
+  border-radius: 8px !important;
   text-decoration: none !important;
   transition:
     background-color 0.15s ease,
@@ -4225,7 +4234,7 @@ h6 {
 .oz-nav__mgroup-content {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 .oz-nav__mgroup-title {
   font-size: 0.88rem;
@@ -4280,7 +4289,10 @@ h6 {
   .oz-nav__mobile > .oz-container {
     width: 100%;
     max-width: none;
-    padding-inline: clamp(0.75rem, 4vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-inline: clamp(0.875rem, 4vw, 1.5rem);
   }
   .oz-nav__mobile > button[aria-label="Close"] {
     min-width: var(--oz-icon-control);
@@ -4299,12 +4311,12 @@ h6 {
   .oz-nav__mobile > .oz-container {
     padding-inline: 0.75rem;
   }
-  .oz-nav__mobile a,
+  .oz-nav__mobile a:not(.oz-brand):not(.oz-nav__mgroup-item):not(.oz-nav__mobile-cta),
   .oz-nav__mgroup-trigger {
-    padding-inline: 0.75rem;
+    padding-inline: 12px;
   }
-  .oz-nav__mgroup-list a {
-    padding-left: 1.75rem !important;
+  .oz-nav__mgroup-list {
+    padding-left: 12px;
   }
 }
 

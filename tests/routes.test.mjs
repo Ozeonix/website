@@ -86,6 +86,14 @@ describe("Route Files & Structured Data Integrity", () => {
       false,
       "Navbar must not render geo-location MarketSelector",
     );
+
+    const footerPath = path.join(rootDir, "src", "components", "Footer.jsx");
+    const footerContent = fs.readFileSync(footerPath, "utf-8");
+    assert.strictEqual(
+      footerContent.includes("<MarketSelector"),
+      false,
+      "Footer must not render visible geo-location MarketSelector",
+    );
   });
 
   it("NotFoundComponent does not duplicate Navbar or Footer", () => {

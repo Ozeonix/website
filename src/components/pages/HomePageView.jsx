@@ -6,6 +6,7 @@ import ProjectBriefForm from "../ProjectBriefForm.jsx";
 import HeroIllustration from "../HeroIllustration.jsx";
 import TechnologiesSection from "../TechnologiesSection.jsx";
 import { useMarket } from "../../lib/market/MarketContext";
+import { MARKETS } from "../../config/markets.ts";
 import processTeam480 from "../../assets/process-team-480.webp";
 import processTeam768 from "../../assets/process-team-768.webp";
 import processTeam1024 from "../../assets/process-team-1024.webp";
@@ -922,15 +923,15 @@ export default function HomePageView() {
                         },
                     {
                       Icon: MapPin,
-                      label: "Presence",
-                      value: currentMarket.address || "Worldwide Engineering & Client Support",
+                      label: "Head Office",
+                      value: currentMarket.address || MARKETS.NP.address,
                     },
-                    ...(currentMarket.subBranchAddress
+                    ...(currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress
                       ? [
                           {
                             Icon: MapPin,
                             label: "Sub Branch",
-                            value: currentMarket.subBranchAddress,
+                            value: currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress,
                           },
                         ]
                       : []),

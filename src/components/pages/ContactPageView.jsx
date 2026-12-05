@@ -30,19 +30,13 @@ export default function ContactPageView() {
                   {currentMarket.whatsappDisplay}
                 </a>
               </span>
-              {currentMarket.address && (
+              <span>
+                Head Office <strong>{currentMarket.address || MARKETS.NP.address}</strong>
+              </span>
+              {(currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress) && (
                 <span>
-                  Office <strong>{currentMarket.address}</strong>
-                </span>
-              )}
-              {currentMarket.subBranchAddress && (
-                <span>
-                  Sub Branch <strong>{currentMarket.subBranchAddress}</strong>
-                </span>
-              )}
-              {!currentMarket.address && (
-                <span>
-                  Delivery <strong>Worldwide Engineering &amp; Client Consultation</strong>
+                  Sub Branch{" "}
+                  <strong>{currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress}</strong>
                 </span>
               )}
               <span>

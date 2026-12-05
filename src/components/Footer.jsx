@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, MapPin, Phone, Mail, Check } from "lucide-react";
 import logoAsset from "../assets/ozeonix-infinity-footer-logo.png.asset.json";
 import { useMarket } from "../lib/market/MarketContext";
+import { MARKETS } from "../config/markets.ts";
 import { openCookieSettings } from "../lib/consent";
-import MarketSelector from "./MarketSelector.jsx";
 
 export default function Footer() {
   const { currentMarket, getLocalizedPath } = useMarket();
@@ -317,35 +317,24 @@ export default function Footer() {
           {/* Column 3: Contact & Hours */}
           <div className="oz-footer__col oz-footer__col--contact">
             <h4 className="oz-footer__col-title">
-              <span className="oz-footer__dot" aria-hidden="true" /> Contact ({currentMarket.name})
+              <span className="oz-footer__dot" aria-hidden="true" /> Contact &amp; Headquarters
             </h4>
             <address className="oz-footer__contact-items">
-              {currentMarket.address ? (
-                <>
-                  <div className="oz-footer__contact-row oz-footer__contact-row--address">
-                    <span className="oz-footer__contact-icon">
-                      <MapPin size={16} aria-hidden="true" />
-                    </span>
-                    <span className="oz-footer__contact-text">{currentMarket.address}</span>
-                  </div>
-                  {currentMarket.subBranchAddress && (
-                    <div className="oz-footer__contact-row oz-footer__contact-row--address">
-                      <span className="oz-footer__contact-icon">
-                        <MapPin size={16} aria-hidden="true" />
-                      </span>
-                      <span className="oz-footer__contact-text">
-                        Sub Branch: {currentMarket.subBranchAddress}
-                      </span>
-                    </div>
-                  )}
-                </>
-              ) : (
+              <div className="oz-footer__contact-row oz-footer__contact-row--address">
+                <span className="oz-footer__contact-icon">
+                  <MapPin size={16} aria-hidden="true" />
+                </span>
+                <span className="oz-footer__contact-text">
+                  Head Office: {currentMarket.address || MARKETS.NP.address}
+                </span>
+              </div>
+              {(currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress) && (
                 <div className="oz-footer__contact-row oz-footer__contact-row--address">
                   <span className="oz-footer__contact-icon">
                     <MapPin size={16} aria-hidden="true" />
                   </span>
                   <span className="oz-footer__contact-text">
-                    Worldwide Client Engineering &amp; Support
+                    Sub Branch: {currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress}
                   </span>
                 </div>
               )}
@@ -468,7 +457,6 @@ export default function Footer() {
             . All rights reserved.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
-            <MarketSelector variant="footer" />
             <nav className="oz-footer__legal-links" aria-label="Legal">
               <Link to="/privacy" className="oz-footer__legal-link">
                 Privacy Policy
