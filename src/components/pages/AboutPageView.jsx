@@ -81,40 +81,6 @@ export default function AboutPageView() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="About Ozeonix Infinity">
-        <div className="oz-container">
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">
-                  {currentMarket.name} Market · Shape Thought. Power Tomorrow.
-                </span>
-                <h1>A technology studio building software businesses can actually rely on.</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  We started Ozeonix Infinity because ambitious businesses and institutions have
-                  great ideas but end up with fragile websites and half-finished software. We wanted
-                  to change that — delivering dependable digital products for {currentMarket.region}{" "}
-                  and clients worldwide.
-                </p>
-                <div className="oz-open__meta">
-                  {STATS.map((s) => (
-                    <span key={s.l}>
-                      <strong>{s.n}</strong> {s.l}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
       {/* Story + Image */}
       <section className="oz-section oz-section--tight" aria-label="Our story">
         <div className="oz-container">
@@ -122,7 +88,7 @@ export default function AboutPageView() {
             <Reveal>
               <div>
                 <span className="oz-eyebrow">Our Story</span>
-                <h2>Founded on a simple belief.</h2>
+                <h1>Founded on a simple belief.</h1>
                 <p className="oz-muted">
                   Every organization — whether an early startup, educational institution or growing
                   enterprise — deserves professional digital tools that enable growth, efficiency

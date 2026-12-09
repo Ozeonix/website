@@ -121,41 +121,8 @@ export const Route = createFileRoute("/industries/")({
 function Industries() {
   const { getLocalizedPath } = useMarket();
   const contactPath = getLocalizedPath("/contact");
-  const servicesPath = getLocalizedPath("/services");
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="Industries Ozeonix Infinity serves">
-        <div className="oz-container">
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">Who we work with</span>
-                <h1>Industries We Serve - 9 verticals, one careful way of building.</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  From a single-classroom coaching centre to a multi-chain restaurant - the pattern
-                  is the same: understand how the business actually runs, then design software that
-                  fits it. Not the other way round.
-                </p>
-                <div style={{ marginTop: 20, display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  <Link to={contactPath} className="oz-btn oz-btn--primary">
-                    Discuss your project <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <Link to={servicesPath} className="oz-btn oz-btn--outline">
-                    Our Services
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
       {/* Industry Cards Grid */}
       <section className="oz-section" aria-label="Industry verticals with detail pages">
         <div className="oz-container">
@@ -163,7 +130,7 @@ function Industries() {
             <Reveal>
               <span className="oz-eyebrow">Our Verticals</span>
             </Reveal>
-            <Reveal index={1} as="h2">
+            <Reveal index={1} as="h1">
               Specialized solutions for every sector.
             </Reveal>
           </div>

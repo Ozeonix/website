@@ -11,52 +11,12 @@ export default function ContactPageView() {
 
   return (
     <>
-      <section
-        className="oz-open"
-        aria-label="Contact Ozeonix Infinity about custom software development"
-      >
-        <div className="oz-container">
-          <Reveal>
-            <span className="oz-open__index">{currentMarket.name} Market · Say hello</span>
-            <h1>Let’s shape your next digital product.</h1>
-            <div className="oz-quickrow">
-              <span>
-                WhatsApp{" "}
-                <a
-                  href={`https://wa.me/${currentMarket.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {currentMarket.whatsappDisplay}
-                </a>
-              </span>
-              <span>
-                Head Office <strong>{currentMarket.address || MARKETS.NP.address}</strong>
-              </span>
-              {(currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress) && (
-                <span>
-                  Sub Branch{" "}
-                  <strong>{currentMarket.subBranchAddress || MARKETS.NP.subBranchAddress}</strong>
-                </span>
-              )}
-              <span>
-                Replies{" "}
-                <strong style={{ color: "var(--brand-orange, #ea580c)" }}>
-                  within one business day
-                </strong>
-              </span>
-            </div>
-          </Reveal>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
       <section className="oz-section oz-section--tight">
         <div className="oz-container">
           <div className="oz-split" style={{ alignItems: "start" }}>
             <Reveal>
               <div className="oz-card">
-                <h2>Prefer to talk first?</h2>
+                <h1>Prefer to talk first?</h1>
                 <p className="oz-muted">
                   A short call or WhatsApp chat is usually the fastest way to figure out if we’re a
                   good fit for your project and timeline.

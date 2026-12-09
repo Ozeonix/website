@@ -140,8 +140,8 @@ function CrmSolutions() {
   const { getLocalizedPath } = useMarket();
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="Custom CRM Solutions">
+      {/* Hero Image */}
+      <section className="oz-section oz-section--tight" aria-label="CRM overview">
         <div className="oz-container">
           <Breadcrumbs
             items={[
@@ -150,38 +150,6 @@ function CrmSolutions() {
               { label: "CRM Solutions" },
             ]}
           />
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">CRM Solutions</span>
-                <h1>Custom CRM Development for Growing Sales Teams</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  We build tailored CRM platforms for sales teams, service businesses and
-                  distributors - so every lead, customer conversation and next step stays visible
-                  and nothing slips through the cracks.
-                </p>
-                <div className="oz-open__actions">
-                  <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
-                    Get a free demo <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--outline">
-                    WhatsApp us
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
-      {/* Hero Image */}
-      <section className="oz-section oz-section--tight" aria-label="CRM overview">
-        <div className="oz-container">
           <Reveal>
             <div
               style={{
@@ -209,7 +177,7 @@ function CrmSolutions() {
             <Reveal>
               <span className="oz-eyebrow">Features</span>
             </Reveal>
-            <Reveal index={1} as="h2">
+            <Reveal index={1} as="h1">
               CRM features built for how you sell.
             </Reveal>
           </div>

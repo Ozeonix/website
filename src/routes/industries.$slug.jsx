@@ -293,8 +293,8 @@ function IndustryDetail() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label={`${item.label} solutions`}>
+      {/* Hero Image */}
+      <section className="oz-section oz-section--tight" aria-label={`${item.label} overview`}>
         <div className="oz-container">
           <Breadcrumbs
             items={[
@@ -303,34 +303,6 @@ function IndustryDetail() {
               { label: item.label },
             ]}
           />
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">Industries · {item.label}</span>
-                <h1>{detail.tagline}</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">{detail.lead}</p>
-                <div style={{ marginTop: 20, display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
-                    Start a project <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <Link to="/industries" className="oz-btn oz-btn--outline">
-                    All Industries
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
-      {/* Hero Image */}
-      <section className="oz-section oz-section--tight" aria-label={`${item.label} overview`}>
-        <div className="oz-container">
           <Reveal>
             <div
               style={{
@@ -402,7 +374,7 @@ function IndustryDetail() {
                 >
                   <Icon size={22} strokeWidth={1.75} />
                 </span>
-                <h2 style={{ marginTop: 0 }}>What we build for {item.label.toLowerCase()}</h2>
+                <h1 style={{ marginTop: 0 }}>What we build for {item.label.toLowerCase()}</h1>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
                   {detail.solutions.map((s) => (
                     <li key={s} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>

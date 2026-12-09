@@ -168,42 +168,6 @@ export default function ServicesPageView() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="Custom Software Development Services">
-        <div className="oz-container">
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">
-                  {currentMarket.name} Market · Engineering Capabilities
-                </span>
-                <h1>Custom Software Development Services</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  Tell us the outcome you need. We assemble the right mix of web, mobile, software,
-                  design and infrastructure — no package deals, no wasted budget.
-                </p>
-                <div className="oz-open__meta">
-                  <span>
-                    <strong>9</strong> capability groups
-                  </span>
-                  <span>
-                    <strong>40+</strong> individual services
-                  </span>
-                  <span>
-                    <strong>10+</strong> industries served
-                  </span>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
       {/* Services Grid */}
       <section className="oz-section" aria-label="All service capability groups">
         <div className="oz-container">
@@ -211,7 +175,7 @@ export default function ServicesPageView() {
             <Reveal>
               <span className="oz-eyebrow">Capabilities</span>
             </Reveal>
-            <Reveal index={1} as="h2">
+            <Reveal index={1} as="h1">
               Nine capability groups. One team.
             </Reveal>
           </div>

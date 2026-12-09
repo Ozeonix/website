@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import Reveal from "../components/Reveal.jsx";
-import { useMarket } from "../lib/market/MarketContext";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 import {
   Briefcase,
@@ -43,13 +42,6 @@ export const Route = createFileRoute("/careers")({
     }),
   component: Careers,
 });
-
-const STATS = [
-  { n: "100%", l: "Remote-first culture" },
-  { n: "4+", l: "Open engineering roles" },
-  { n: "Flexible", l: "Working hours" },
-  { n: "Global", l: "Client impact" },
-];
 
 const CULTURE_PILLARS = [
   {
@@ -250,7 +242,6 @@ const HIRING_STEPS = [
 ];
 
 function Careers() {
-  const { getLocalizedPath } = useMarket();
   const [filter, setFilter] = useState("all");
 
   const filteredRoles = filter === "all" ? ROLES : ROLES.filter((r) => r.category === filter);
@@ -290,48 +281,6 @@ function Careers() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jobsSchema) }}
       />
 
-      {/* Hero Section */}
-      <section
-        className="oz-open"
-        aria-label="Careers at Ozeonix Infinity: join our engineering and design team"
-      >
-        <div className="oz-container">
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">Careers at Ozeonix</span>
-                <h1>Build software that matters. Grow with a craft-first team.</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  We are a focused technology studio engineering custom CRM, ERP, LMS, and web and
-                  mobile applications. We keep our team small on purpose so every engineer and
-                  designer has direct ownership, autonomy, and room to ship their finest work.
-                </p>
-                <div className="oz-open__meta">
-                  {STATS.map((s) => (
-                    <span key={s.l}>
-                      <strong>{s.n}</strong> {s.l}
-                    </span>
-                  ))}
-                </div>
-                <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
-                  <a href="#open-roles" className="oz-btn oz-btn--primary">
-                    View open roles <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                  <Link to={getLocalizedPath("/about")} className="oz-btn oz-btn--outline">
-                    Our story & values
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
       {/* Culture & Pillars Section */}
       <section className="oz-section oz-section--tight" aria-label="Our workplace culture">
         <div className="oz-container">
@@ -339,7 +288,7 @@ function Careers() {
             <Reveal>
               <span className="oz-eyebrow">Life at Ozeonix</span>
             </Reveal>
-            <Reveal index={1} as="h2">
+            <Reveal index={1} as="h1">
               How we build, collaborate, and grow together.
             </Reveal>
           </div>

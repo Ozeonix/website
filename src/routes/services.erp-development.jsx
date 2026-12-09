@@ -247,8 +247,8 @@ function ErpDevelopment() {
   const { getLocalizedPath } = useMarket();
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="Custom ERP Development">
+      {/* Hero Image Banner */}
+      <section className="oz-section oz-section--tight" aria-label="ERP overview banner">
         <div className="oz-container">
           <Breadcrumbs
             items={[
@@ -257,38 +257,6 @@ function ErpDevelopment() {
               { label: "ERP Development" },
             ]}
           />
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">ERP Development</span>
-                <h1>Custom ERP Systems for Manufacturing, Retail & Growing Businesses</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  We build enterprise resource planning systems that connect every part of your
-                  business - inventory, production, sales, HR and finance - in one clean, manageable
-                  platform.
-                </p>
-                <div className="oz-open__actions">
-                  <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
-                    Get a free consultation <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--outline">
-                    WhatsApp us
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
-      {/* Hero Image Banner */}
-      <section className="oz-section oz-section--tight" aria-label="ERP overview banner">
-        <div className="oz-container">
           <Reveal>
             <div
               style={{
@@ -400,7 +368,7 @@ function ErpDevelopment() {
             <Reveal>
               <span className="oz-eyebrow">Connected Modules</span>
             </Reveal>
-            <Reveal index={1} as="h2">
+            <Reveal index={1} as="h1">
               Every core module your business needs, seamlessly integrated.
             </Reveal>
             <Reveal index={2}>

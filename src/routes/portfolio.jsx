@@ -111,16 +111,6 @@ function Portfolio() {
   const contactPath = getLocalizedPath("/contact");
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="Ozeonix Infinity portfolio">
-        <div className="oz-container">
-          <Reveal>
-            <span className="oz-open__index">Selected work</span>
-            <h1>Projects we've built - and a few we built to show what's possible.</h1>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Featured Project */}
       <section className="oz-section oz-section--tight" aria-label="Featured project">
         <div className="oz-container">
@@ -179,11 +169,11 @@ function Portfolio() {
                     >
                       {FEATURED.tag} · Featured
                     </span>
-                    <h2
+                    <h1
                       style={{ margin: 0, color: "#fff", fontSize: "clamp(1.3rem, 2.5vw, 1.9rem)" }}
                     >
                       {FEATURED.t}
-                    </h2>
+                    </h1>
                   </div>
                 </div>
                 <div style={{ padding: "clamp(1.5rem, 3vw, 2rem)" }}>

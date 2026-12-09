@@ -138,43 +138,17 @@ function Products() {
   const contactPath = getLocalizedPath("/contact");
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="Ozeonix Infinity product suites">
-        <div className="oz-container">
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">Six suites, one platform</span>
-                <h1>Ready-to-tailor software suites for education, business, retail and beyond.</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  These are the platforms we build and rebuild for our clients. Each one starts from
-                  a proven base and gets tailored to your team's vocabulary, workflows and reports.
-                </p>
-                <div className="oz-open__meta">
-                  <span>
-                    <strong>3</strong> live suites
-                  </span>
-                  <span>
-                    <strong>2</strong> in planning
-                  </span>
-                  <span>
-                    <strong>1</strong> AI suite coming
-                  </span>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
       {/* Product Grid */}
       <section className="oz-section" aria-label="All product suites">
         <div className="oz-container">
+          <div className="oz-section-head">
+            <Reveal>
+              <span className="oz-eyebrow">Six suites, one platform</span>
+            </Reveal>
+            <Reveal index={1} as="h1">
+              Ready-to-tailor software suites for education, business, retail and beyond.
+            </Reveal>
+          </div>
           <div className="oz-grid oz-grid-2" style={{ gap: "clamp(1.5rem, 3vw, 2.5rem)" }}>
             {SUITES.map((suite, i) => {
               const Icon = suite.Icon;

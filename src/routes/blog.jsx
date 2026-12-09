@@ -51,25 +51,13 @@ function Blog() {
   const [featured, ...rest] = POSTS;
   return (
     <>
-      <section
-        className="oz-open"
-        aria-label="Short reads from the team - what we’re learning while we build."
-      >
-        <div className="oz-container">
-          <Reveal>
-            <span className="oz-open__index">Journal</span>
-            <h1>Short reads from the team - what we’re learning while we build.</h1>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="oz-section oz-section--tight">
         <div className="oz-container">
           <Reveal>
             <div className="oz-featured">
               <div>
                 <span className="oz-badge">{featured.tag} · Latest</span>
-                <h2>{featured.t}</h2>
+                <h1>{featured.t}</h1>
                 <p className="oz-muted">{featured.d}</p>
                 <p
                   style={{

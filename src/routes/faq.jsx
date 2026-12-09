@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import Reveal from "../components/Reveal.jsx";
 import { useState } from "react";
 import { useMarket } from "../lib/market/MarketContext";
-import { ChevronDown, MessageCircle, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildSeoHead } from "../lib/seo";
 
 const FAQ_CATEGORIES = [
@@ -186,41 +186,7 @@ function FAQ() {
   const contactPath = getLocalizedPath("/contact");
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="Frequently Asked Questions">
-        <div className="oz-container">
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">Before you write to us</span>
-                <h1>Frequently Asked Questions</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  Quick answers to the questions we hear most often. If yours isn't here, reach out
-                  - we reply within a few hours.
-                </p>
-                <div style={{ marginTop: 20, display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  <a
-                    href="https://wa.me/9779769294624"
-                    className="oz-btn oz-btn--primary"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <MessageCircle size={16} aria-hidden="true" /> WhatsApp us
-                  </a>
-                  <Link to={contactPath} className="oz-btn oz-btn--outline">
-                    Send a message
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
+      <h1 className="sr-only">Frequently Asked Questions</h1>
 
       {/* FAQ Categories */}
       {FAQ_CATEGORIES.map((cat, ci) => (

@@ -140,8 +140,8 @@ function LmsPlatforms() {
   const { getLocalizedPath } = useMarket();
   return (
     <>
-      {/* Hero */}
-      <section className="oz-open" aria-label="LMS Platform Development">
+      {/* Hero Image */}
+      <section className="oz-section oz-section--tight" aria-label="LMS overview">
         <div className="oz-container">
           <Breadcrumbs
             items={[
@@ -150,38 +150,6 @@ function LmsPlatforms() {
               { label: "LMS Platforms" },
             ]}
           />
-          <div className="oz-open__grid">
-            <Reveal>
-              <div>
-                <span className="oz-open__index">LMS Platforms</span>
-                <h1>LMS Development for Schools, Colleges and Training Teams</h1>
-              </div>
-            </Reveal>
-            <Reveal index={1}>
-              <div>
-                <p className="oz-open__lead">
-                  We build modern Learning Management Systems that bring digital classrooms, exams,
-                  attendance and parent communication together - in one intuitive platform your
-                  entire institution can use from day one.
-                </p>
-                <div className="oz-open__actions">
-                  <Link to={getLocalizedPath("/contact")} className="oz-btn oz-btn--primary">
-                    Get a free demo <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <a href="https://wa.me/9779769294624" className="oz-btn oz-btn--outline">
-                    WhatsApp us
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <hr className="oz-open__rule" />
-        </div>
-      </section>
-
-      {/* Hero Image */}
-      <section className="oz-section oz-section--tight" aria-label="LMS overview">
-        <div className="oz-container">
           <Reveal>
             <div
               style={{
@@ -209,7 +177,7 @@ function LmsPlatforms() {
             <Reveal>
               <span className="oz-eyebrow">Features</span>
             </Reveal>
-            <Reveal index={1} as="h2">
+            <Reveal index={1} as="h1">
               Everything your institution needs to teach online.
             </Reveal>
           </div>
